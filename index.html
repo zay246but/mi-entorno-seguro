@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Mi Entorno Seguro: aplicación comunitaria para reportar y prevenir riesgos">
+<meta name="keywords" content="HTML5, CSS3, Javascript, seguridad comunitaria, mapa de riesgos">
+<title>Mi Entorno Seguro</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  header, section, footer, aside, nav, article, figure, figcaption {
+    display: block;
+  }
+
+  body {
+    background: #dce6f2;
+    color: #1e2d3d;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #f4f7fb;
+    position: relative;
+    padding-bottom: 76px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+    overflow-x: hidden;
+  }
+
+  .toast-aviso {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 400px;
+    background: #133b66;
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(19, 59, 102, 0.35);
+    z-index: 40;
+    display: none;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .toast-aviso strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .pantalla {
+    display: none;
+    padding: 20px;
+  }
+
+  .pantalla.activa {
+    display: block;
+  }
+
+  /* 1. Inicio de sesión y registro */
+  .login-bg {
+    background: linear-gradient(180deg, #e8f1fb 0%, #ffffff 65%);
+    min-height: 100vh;
+    text-align: center;
+    padding-top: 35px;
+  }
+
+  .logo-escudo {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 10px;
+    background: #133b66;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 6px 15px rgba(19, 59, 102, 0.25);
+  }
+
+  .titulo-logo {
+    color: #133b66;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 5px 0;
+  }
+
+  .lema {
+    color: #4a607a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .input-grupo {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #cbd7e6;
+    border-radius: 12px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-grupo span {
+    font-size: 18px;
+    margin-right: 8px;
+  }
+
+  .input-grupo input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 10px 4px;
+    font-size: 15px;
+    background: transparent;
+  }
+
+  .mensaje-auth {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #dc2626;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-primario {
+    background: #1c64b5;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(28, 100, 181, 0.3);
+  }
+
+  .btn-borde {
+    background: #ffffff;
+    color: #1c64b5;
+    border: 1.5px solid #1c64b5;
+    margin-top: 8px;
+  }
+
+  /* 2. Menú principal */
+  .top-saludo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .top-saludo h2 {
+    font-size: 22px;
+    color: #133b66;
+  }
+
+  .top-saludo p {
+    margin-top: 2px;
+    color: #5b6e82;
+    font-size: 13px;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #2c7be5;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .grid-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .card-menu {
+    border: none;
+    border-radius: 16px;
+    padding: 18px 12px;
+    color: #ffffff;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-menu .icono {
+    font-size: 30px;
+  }
+
+  .bg-rojo { background: linear-gradient(135deg, #f05454, #d93838); }
+  .bg-azul { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  .bg-verde { background: linear-gradient(135deg, #4ade80, #16a34a); }
+  .bg-morado { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
+
+  .btn-guia-inicio {
+    width: 100%;
+    background: #e8f1fb;
+    color: #133b66;
+    border: 1.5px solid #b8d0ec;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+
+  .seccion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .seccion-header h3, .seccion-header h2 {
+    color: #133b66;
+  }
+
+  .seccion-header h3 {
+    font-size: 16px;
+  }
+
+  .link-ver {
+    color: #1c64b5;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .tarjeta-reporte {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e3ebf3;
+  }
+
+  .tarjeta-fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .miniatura {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #e6eef7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .info-rep {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .info-rep h4 {
+    margin-bottom: 2px;
+    font-size: 14px;
+    color: #133b66;
+  }
+
+  .info-rep p {
+    font-size: 12px;
+    color: #5b6e82;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tiempo {
+    font-size: 11px;
+    color: #8395a7;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .acciones-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #edf2f7;
+    padding-top: 8px;
+  }
+
+  .btn-actualizar-alerta {
+    background: #e8f1fb;
+    color: #133b66;
+    border: 1px solid #bfd4ee;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .bloque-comentarios {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .comentario-item {
+    font-size: 12px;
+    color: #334155;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+
+  .comentario-item:last-of-type {
+    border-bottom: none;
+  }
+
+  .comentario-meta {
+    font-size: 10px;
+    color: #64748b;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .form-comentario {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .form-comentario input {
+    flex: 1;
+    border: 1px solid #cbd7e6;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    background: #ffffff;
+    outline: none;
+  }
+
+  .form-comentario button {
+    background: #1c64b5;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .badge {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .est-Riesgo { background: #fee2e2; color: #b91c1c; }
+  .est-Proceso { background: #fef3c7; color: #b45309; }
+  .est-Atendido { background: #dcfce7; color: #15803d; }
+
+  .tabs-alertas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .tab-alerta {
+    background: #ffffff;
+    border: 1.5px solid #cbd7e6;
+    color: #4a607a;
+    border-radius: 10px;
+    padding: 7px 3px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .tab-alerta.activo {
+    background: #133b66;
+    color: #ffffff;
+    border-color: #133b66;
+  }
+
+  .modal-fondo {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 35;
+  }
+
+  .modal-fondo.abierto {
+    display: flex;
+  }
+
+  .modal-caja {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .opciones-estado {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+
+  .opcion-est {
+    border: 1.5px solid #cbd7e6;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .opcion-est.seleccionada {
+    border-color: #1c64b5;
+    background: #e1ecf9;
+    color: #133b66;
+  }
+
+  /* 3. Reportar peligro */
+  .header-back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-back {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #133b66;
+  }
+
+  .header-back h2 {
+    font-size: 19px;
+    color: #133b66;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 12px 0 6px;
+  }
+
+  select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1.5px solid #cbd7e6;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+    outline: none;
+  }
+
+  .preview-box {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    background: #e8eff7;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed #adc0d6;
+    margin-top: 8px;
+  }
+
+  .preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .btn-quitar-foto {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .ubicacion-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ubicacion-row input {
+    flex: 1;
+    padding: 11px;
+    border: 1.5px solid #cbd7e6;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .btn-gps {
+    background: #e1ecf9;
+    border: 1.5px solid #1c64b5;
+    color: #1c64b5;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .contador {
+    text-align: right;
+    font-size: 11px;
+    color: #6c7f93;
+    margin-top: 3px;
+  }
+
+  /* 4. Mapa estilo Google Maps con calle real */
+  .barra-calle-actual {
+    background: #ffffff;
+    border: 1.5px solid #cbd7e6;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .barra-calle-actual .calle-texto {
+    font-size: 12px;
+    color: #133b66;
+    line-height: 1.35;
+  }
+
+  .barra-calle-actual .calle-texto strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  .btn-actualizar-gps {
+    background: #1a73e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .gmaps-shell {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #cbd7e6;
+    box-shadow: 0 6px 18px rgba(19, 59, 102, 0.12);
+    margin-bottom: 12px;
+    background: #eef3f8;
+  }
+
+  .gmaps-topbar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 500;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .gmaps-search {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 8px 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #3c4043;
+    font-weight: 600;
+  }
+
+  .gmaps-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+    color: #202124;
+    background: transparent;
+  }
+
+  .gmaps-btn-centrar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mapa-contenedor {
+    position: relative;
+    height: 320px;
+    width: 100%;
+    background-color: #eef3f8;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow: hidden;
+  }
+
+  .gmaps-leaflet {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .pin-gmaps {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .pin-gmaps span {
+    transform: rotate(45deg);
+  }
+
+  .pin-riesgo { background: #d93025; }
+  .pin-proceso { background: #f29900; }
+  .pin-atendido { background: #1e8e3e; }
+
+  .mi-ubicacion-gmaps {
+    width: 18px;
+    height: 18px;
+    background: #1a73e8;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.25);
+  }
+
+  .popup-mapa {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    z-index: 500;
+    display: none;
+    font-size: 13px;
+    border-left: 4px solid #1a73e8;
+  }
+
+  .leyenda-mapa {
+    display: flex;
+    justify-content: space-around;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #e3ebf3;
+    margin-bottom: 14px;
+  }
+
+  .banner-prevencion {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .paso-guia {
+    background: #ffffff;
+    border: 1px solid #e3ebf3;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .paso-guia h4 {
+    color: #133b66;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .paso-guia p {
+    color: #4a607a;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-top: 1px solid #dce5ef;
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 0;
+    z-index: 10;
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px;
+    position: relative;
+  }
+
+  .nav-item span {
+    font-size: 20px;
+  }
+
+  .nav-item.activo {
+    color: #1c64b5;
+    font-weight: bold;
+  }
+
+  .contador-badge {
+    background: #dc2626;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-left: 4px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="toast-aviso" id="toastAviso">
+    <strong id="toastTitulo">Nuevo registro</strong>
+    <span id="toastDetalle"></span>
+  </div>
+
+  <!-- 1. INICIO DE SESIÓN / REGISTRO -->
+  <section id="login" class="pantalla login-bg activa">
+    <header>
+      <div class="logo-escudo">🛡️</div>
+      <h1 class="titulo-logo">Mi Entorno Seguro</h1>
+      <p class="lema">Reporta • Previene • Cuida</p>
+    </header>
+
+    <form id="formAuth" novalidate>
+      <div id="campoNombre" style="display:none;">
+        <div class="input-grupo">
+          <span>👤</span>
+          <input type="text" id="regNombre" placeholder="Tu nombre completo">
+        </div>
+      </div>
+
+      <div class="input-grupo">
+        <span>✉️</span>
+        <input type="email" id="authCorreo" placeholder="Correo electrónico">
+      </div>
+
+      <div class="input-grupo">
+        <span>🔒</span>
+        <input type="password" id="authPass" placeholder="Contraseña (mín. 6 caracteres)">
+        <span id="btnTogglePass" style="cursor:pointer; margin:0;">👁️</span>
+      </div>
+
+      <p class="mensaje-auth" id="mensajeAuth"></p>
+
+      <button type="submit" class="btn btn-primario" id="btnAccionAuth">Iniciar sesión</button>
+    </form>
+
+    <p style="font-size:13px; color:#5b6e82; margin:16px 0 6px;" id="textoToggleCuenta">¿No tienes cuenta?</p>
+    <button type="button" class="btn btn-borde" id="btnToggleRegistro">Registrarse</button>
+  </section>
+
+  <!-- 2. MENÚ PRINCIPAL -->
+  <section id="inicio" class="pantalla">
+    <header class="top-saludo">
+      <div>
+        <h2 id="saludoUsuario">Hola 👋</h2>
+        <p id="subtituloCalleInicio">Detectando tu calle...</p>
+      </div>
+      <div class="avatar" id="avatarInicial">U</div>
+    </header>
+
+    <nav class="grid-menu" aria-label="Acciones principales">
+      <button type="button" class="card-menu bg-rojo" data-ir="reportar">
+        <span class="icono">⚠️</span>Reportar un peligro
+      </button>
+      <button type="button" class="card-menu bg-azul" data-ir="mapa">
+        <span class="icono">📍</span>Mapa de riesgos
+      </button>
+      <button type="button" class="card-menu bg-verde" data-ir="alertas">
+        <span class="icono">🔔</span><span>Alertas recientes</span><span class="contador-badge" id="badgeAvisosAdmin">0</span>
+      </button>
+      <button type="button" class="card-menu bg-morado" data-ir="emergencias">
+        <span class="icono">📞</span>Contactos de emergencia
+      </button>
+    </nav>
+
+    <button type="button" class="btn-guia-inicio" data-ir="guia">
+      <span>📘 ¿Cómo usar la app? Guía para tu comunidad</span>
+      <span>›</span>
+    </button>
+
+    <div id="bloqueAvisosAdmin" style="display:none; margin-bottom:18px;">
+      <div class="seccion-header">
+        <h3>Nuevos registros (solo para ti)</h3>
+        <button type="button" class="link-ver" id="btnLimpiarAvisosAdmin">Marcar leídos</button>
+      </div>
+      <div id="listaRegistrosAdmin"></div>
+    </div>
+
+    <div class="seccion-header">
+      <h3>Últimos reportes</h3>
+      <button type="button" class="link-ver" data-ir="alertas">Ver todos &gt;</button>
+    </div>
+    <div id="listaInicio"></div>
+  </section>
+
+  <!-- 3. REPORTAR UN PELIGRO -->
+  <section id="reportar" class="pantalla">
+    <header class="header-back">
+      <button type="button" class="btn-back" data-ir="inicio">←</button>
+      <h2>Reportar peligro</h2>
+    </header>
+
+    <form id="formPeligro">
+      <label for="tipoPeligro">Tipo de peligro:</label>
+      <select id="tipoPeligro" required>
+        <option value="Calle oscura">⚠️ Calle oscura / Luminaria dañada</option>
+        <option value="Coladera abierta">🕳️ Coladera abierta</option>
+        <option value="Accidente vial">🚗 Accidente vial</option>
+        <option value="Zona inundada">🌊 Zona inundada</option>
+        <option value="Cable caído">⚡ Cable caído</option>
+      </select>
+
+      <label>Evidencia fotográfica:</label>
+      <figure class="preview-box" id="previewBox">
+        <figcaption id="textoPlaceholderFoto" style="color:#5b6e82; font-size:13px;">📷 Vista previa de la foto</figcaption>
+        <img id="imgPreview" alt="Vista previa del reporte">
+        <button type="button" class="btn-quitar-foto" id="btnQuitarFoto">✕</button>
+      </figure>
+      <input type="file" id="inputFoto" accept="image/*" style="display:none;">
+      <button type="button" class="btn btn-borde" id="btnSeleccionarFoto" style="padding:10px; font-size:14px;">
+        📷 Seleccionar / Cambiar foto
+      </button>
+
+      <label for="inputUbicacion">Ubicación exacta (calle y zona):</label>
+      <div class="ubicacion-row">
+        <input type="text" id="inputUbicacion" placeholder="Toca 🎯 para obtener tu calle exacta por GPS" required>
+        <button type="button" class="btn-gps" id="btnGps" title="Usar GPS actual y calle">🎯</button>
+      </div>
+      <small id="msgGps" style="color:#1c64b5; font-size:12px;"></small>
+
+      <label for="inputDesc">Descripción:</label>
+      <textarea id="inputDesc" rows="3" maxlength="200" placeholder="Luminaria dañada en la esquina..." required></textarea>
+      <div class="contador"><span id="numChars">0</span>/200</div>
+
+      <button type="submit" class="btn btn-primario" style="margin-top:12px;">✈️ Enviar reporte</button>
+    </form>
+  </section>
+
+  <!-- 4. MAPA DE RIESGOS ESTILO GOOGLE MAPS -->
+  <section id="mapa" class="pantalla">
+    <header class="seccion-header">
+      <h2>Mapa de riesgos</h2>
+      <select id="filtroMapa" style="width:auto; padding:6px 10px; font-size:12px;">
+        <option value="Todos">Todos</option>
+        <option value="Riesgo">🔴 Riesgo</option>
+        <option value="En proceso de atención">🟠 En proceso de atención</option>
+        <option value="Atendido / Solucionado">🟢 Atendido / Solucionado</option>
+      </select>
+    </header>
+
+    <div class="barra-calle-actual">
+      <div class="calle-texto">
+        <strong>📍 Estás en:</strong>
+        <span id="textoCalleActual">Iniciando rastreo GPS en tiempo real...</span>
+      </div>
+      <button type="button" class="btn-actualizar-gps" id="btnRefrescarCalle">Refrescar</button>
+    </div>
+
+    <div class="gmaps-shell">
+      <div class="gmaps-topbar">
+        <div class="gmaps-search">
+          <span>🔍</span>
+          <input type="text" id="buscarMapa" placeholder="Buscar calle o reporte aquí...">
+        </div>
+        <button type="button" class="gmaps-btn-centrar" id="btnCentrarMapa" title="Centrar en mi ubicación">📍</button>
+      </div>
+
+      <div class="mapa-contenedor" id="contenedorMapa">
+        <div class="gmaps-leaflet" id="mapaLeaflet"></div>
+        <div class="popup-mapa" id="popupMapa"></div>
+      </div>
+    </div>
+
+    <div class="leyenda-mapa">
+      <span>🔴 Riesgo</span>
+      <span>🟠 En proceso</span>
+      <span>🟢 Solucionado</span>
+    </div>
+
+    <div class="seccion-header">
+      <h3>Riesgos cercanos para prevenir</h3>
+    </div>
+    <div id="listaMapa"></div>
+  </section>
+
+  <!-- 5. ALERTAS Y COMENTARIOS DE LA COMUNIDAD -->
+  <section id="alertas" class="pantalla">
+    <header class="seccion-header">
+      <h2>🔔 Alertas y seguimiento</h2>
+      <button type="button" class="link-ver" id="btnActivarNotifNav">Activar avisos</button>
+    </header>
+
+    <div id="seccionAdminEnAlertas" style="display:none; margin-bottom:16px;">
+      <div class="seccion-header">
+        <h3>Registro de nuevos usuarios</h3>
+        <button type="button" class="link-ver" id="btnLimpiarAvisosAlertas">Limpiar</button>
+      </div>
+      <div id="listaAlertasAdmin"></div>
+    </div>
+
+    <div class="tabs-alertas" id="tabsAlertas">
+      <button type="button" class="tab-alerta activo" data-tab="Todos">Todos (0)</button>
+      <button type="button" class="tab-alerta" data-tab="Riesgo">Riesgo (0)</button>
+      <button type="button" class="tab-alerta" data-tab="En proceso de atención">En proceso (0)</button>
+      <button type="button" class="tab-alerta" data-tab="Atendido / Solucionado">Solucionado (0)</button>
+    </div>
+
+    <div id="listaAlertas"></div>
+
+    <aside class="banner-prevencion">
+      <span style="font-size:28px;">💬</span>
+      <span>Al comentar si ya se resolvió o sigue igual, el sistema actualiza la etiqueta y te avisa para que lo revises</span>
+    </aside>
+  </section>
+
+  <!-- GUÍA RÁPIDA PARA LA COMUNIDAD -->
+  <section id="guia" class="pantalla">
+    <header class="header-back">
+      <button type="button" class="btn-back" data-ir="inicio">←</button>
+      <h2>¿Cómo usar la app?</h2>
+    </header>
+
+    <article class="paso-guia">
+      <h4>1. Regístrate o inicia sesión</h4>
+      <p>Crea tu cuenta con tu nombre, correo y contraseña para entrar, reportar y comentar.</p>
+    </article>
+
+    <article class="paso-guia">
+      <h4>2. Activa tu GPS y reporta un peligro</h4>
+      <p>Entra a <strong>Reportar un peligro</strong>, toca <strong>🎯</strong> para capturar tu calle exacta por GPS, agrega foto si deseas y describe el riesgo para que otros lo rodeen.</p>
+    </article>
+
+    <article class="paso-guia">
+      <h4>3. Comenta si ya se resolvió o sigue igual</h4>
+      <p>En <strong>Alertas</strong> comenta lo que ves en la calle. El sistema detecta si sigue en <em>Riesgo</em>, si ya está <em>En proceso de atención</em> o si ya quedó <em>Atendido / Solucionado</em>.</p>
+    </article>
+
+    <article class="paso-guia">
+      <h4>4. Contactos de emergencia</h4>
+      <p>Si se trata de una emergencia grave, entra a <strong>Contactos de emergencia</strong> para llamar rápido al 911 o al 089.</p>
+    </article>
+  </section>
+
+  <!-- CONTACTOS DE EMERGENCIA -->
+  <section id="emergencias" class="pantalla">
+    <header class="header-back">
+      <button type="button" class="btn-back" data-ir="inicio">←</button>
+      <h2>Contactos de emergencia</h2>
+    </header>
+    <article class="tarjeta-reporte">
+      <div class="tarjeta-fila">
+        <div class="miniatura" style="background:#fee2e2;">🚨</div>
+        <div class="info-rep">
+          <h4>Emergencias Nacionales: 911</h4>
+          <p>Policía, ambulancia y bomberos las 24 horas.</p>
+        </div>
+        <a href="tel:911" class="badge est-Riesgo" style="text-decoration:none;">Llamar</a>
+      </div>
+    </article>
+    <article class="tarjeta-reporte">
+      <div class="tarjeta-fila">
+        <div class="miniatura" style="background:#e0e7ff;">🕵️</div>
+        <div class="info-rep">
+          <h4>Denuncia Anónima: 089</h4>
+          <p>Reportes confidenciales de delitos o riesgos.</p>
+        </div>
+        <a href="tel:089" class="badge est-Atendido" style="text-decoration:none;">Llamar</a>
+      </div>
+    </article>
+    <article class="tarjeta-reporte">
+      <div class="tarjeta-fila">
+        <div class="miniatura" style="background:#dcfce7;">🦺</div>
+        <div class="info-rep">
+          <h4>Protección Civil Municipal</h4>
+          <p>Fugas, cables caídos, árboles o inundaciones.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil" class="pantalla">
+    <header>
+      <h2 style="color:#133b66; margin-bottom:14px;">Mi Perfil</h2>
+    </header>
+    <article class="tarjeta-reporte" style="text-align:center; padding:20px; align-items:center;">
+      <div class="avatar" style="width:64px; height:64px; font-size:26px;" id="perfilAvatar">U</div>
+      <h3 style="margin:6px 0 2px;" id="perfilNombre">Usuario</h3>
+      <p style="margin:0; color:#5b6e82; font-size:13px;" id="perfilCorreo">correo@ejemplo.com</p>
+      <p style="margin:6px 0 0; font-size:13px; color:#15803d; font-weight:bold;" id="contadorAportes">0 reportes en la comunidad</p>
+    </article>
+    <button type="button" class="btn btn-borde" data-ir="guia">📘 Ver guía de uso</button>
+    <button type="button" class="btn btn-borde" id="btnCerrarSesion" style="color:#dc2626; border-color:#dc2626;">Cerrar sesión</button>
+  </section>
+
+  <!-- MODAL PARA CONFIRMAR O CAMBIAR ETIQUETA COMO ADMINISTRADOR -->
+  <div class="modal-fondo" id="modalActualizar">
+    <div class="modal-caja">
+      <div class="seccion-header">
+        <h3 id="modalTituloAlerta">Etiqueta del reporte</h3>
+        <button type="button" class="btn-back" id="btnCerrarModal">✕</button>
+      </div>
+      <p id="modalSubtituloAlerta" style="font-size:12px; color:#5b6e82; margin-bottom:8px;"></p>
+
+      <label>Etiqueta actual / asignar etiqueta:</label>
+      <div class="opciones-estado" id="grupoOpcionesEstado">
+        <button type="button" class="opcion-est" data-estado="Riesgo">🔴 Riesgo (sigue igual)</button>
+        <button type="button" class="opcion-est" data-estado="En proceso de atención">🟠 En proceso de atención</button>
+        <button type="button" class="opcion-est" data-estado="Atendido / Solucionado">🟢 Atendido / Solucionado</button>
+      </div>
+
+      <label for="inputNotaSeguimiento">Comentario / nota de seguimiento (opcional):</label>
+      <textarea id="inputNotaSeguimiento" rows="2" maxlength="180" placeholder="Ej. Confirmado con vecinos o ya se atendió..."></textarea>
+
+      <button type="button" class="btn btn-primario" id="btnGuardarActualizacion" style="margin-top:12px;">Guardar etiqueta</button>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navegación principal">
+    <button type="button" class="nav-item activo" id="nav-inicio" data-ir="inicio"><span>🏠</span>Inicio</button>
+    <button type="button" class="nav-item" id="nav-mapa" data-ir="mapa"><span>🗺️</span>Mapa</button>
+    <button type="button" class="nav-item" id="nav-alertas" data-ir="alertas"><span>🔔</span>Alertas</button>
+    <button type="button" class="nav-item" id="nav-perfil" data-ir="perfil"><span>👤</span>Perfil</button>
+  </nav>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  var FIREBASE_URL = "";
+  var CORREO_ADMIN = "ana@comunidad.mx";
+  var CENTRO_BASE = [19.6585, -99.0265];
+
+  var modoRegistro = false;
+  var fotoBase64Actual = "";
+  var filtroTabAlertas = "Todos";
+  var reporteEditandoId = null;
+  var estadoSeleccionadoModal = "Riesgo";
+
+  var canalAdmin = ("BroadcastChannel" in window) ? new BroadcastChannel("entornoSeguro_admin") : null;
+  var temporizadorToast = null;
+  var intervaloNube = null;
+  var watchGpsId = null;
+  var ultimaCalleResuelta = "";
+  var ultimaLatGeocodificada = null;
+  var ultimaLngGeocodificada = null;
+
+  var mapaInstancia = null;
+  var capaMarcadores = null;
+  var coordsUsuario = CENTRO_BASE.slice();
+  var tieneGpsReal = false;
+  var calleActualTexto = "Ubicación pendiente de GPS";
+
+  var cuentas = JSON.parse(localStorage.getItem("entornoSeguro_cuentas")) || [
+    { nombre: "Ana", correo: CORREO_ADMIN, pass: "123456" }
+  ];
+
+  var avisosAdmin = JSON.parse(localStorage.getItem("entornoSeguro_avisosAdmin")) || [];
+
+  var reportes = JSON.parse(localStorage.getItem("entornoSeguro_reportes")) || [
+    {
+      id: 1,
+      tipo: "Calle oscura",
+      ubicacion: "Av. Hidalgo, Centro",
+      descripcion: "Luminaria dañada en la esquina.",
+      tiempo: "Hace 1 h",
+      estado: "Riesgo",
+      comentarios: [
+        { autor: "Luis", texto: "Pasé anoche y sigue igual, muy oscuro.", hora: "Hace 40 min" }
+      ],
+      foto: "",
+      lat: 19.6595,
+      lng: -99.0275
+    },
+    {
+      id: 2,
+      tipo: "Coladera abierta",
+      ubicacion: "Calle Morelos 45",
+      descripcion: "Sin tapa frente al cruce peatonal.",
+      tiempo: "Hace 2 h",
+      estado: "Atendido / Solucionado",
+      comentarios: [
+        { autor: "Valeria", texto: "Ya quedó solucionado, ya pusieron tapa nueva.", hora: "Hace 30 min" }
+      ],
+      foto: "",
+      lat: 19.6575,
+      lng: -99.0255
+    },
+    {
+      id: 3,
+      tipo: "Accidente vial",
+      ubicacion: "Av. Juárez 200",
+      descripcion: "Choque leve bloqueando un carril.",
+      tiempo: "Hace 3 h",
+      estado: "En proceso de atención",
+      comentarios: [
+        { autor: "Carlos", texto: "Ya están trabajando aquí para mover los autos.", hora: "Hace 15 min" }
+      ],
+      foto: "",
+      lat: 19.6605,
+      lng: -99.0258
+    }
+  ];
+
+  function iniciar() {
+    document.getElementById("btnTogglePass").addEventListener("click", togglePass, false);
+    document.getElementById("btnToggleRegistro").addEventListener("click", alternarRegistro, false);
+    document.getElementById("formAuth").addEventListener("submit", procesarAuth, false);
+    document.getElementById("btnCerrarSesion").addEventListener("click", cerrarSesion, false);
+    document.getElementById("avatarInicial").addEventListener("click", function() { irA("perfil"); }, false);
+
+    document.getElementById("btnLimpiarAvisosAdmin").addEventListener("click", limpiarAvisosAdmin, false);
+    document.getElementById("btnLimpiarAvisosAlertas").addEventListener("click", limpiarAvisosAdmin, false);
+    document.getElementById("btnActivarNotifNav").addEventListener("click", pedirPermisoNotificaciones, false);
+
+    document.getElementById("btnSeleccionarFoto").addEventListener("click", function() {
+      document.getElementById("inputFoto").click();
+    }, false);
+    document.getElementById("inputFoto").addEventListener("change", cargarFoto, false);
+    document.getElementById("btnQuitarFoto").addEventListener("click", quitarFoto, false);
+    document.getElementById("btnGps").addEventListener("click", function() {
+      forzarLecturaGps(true, "msgGps", "inputUbicacion");
+    }, false);
+    document.getElementById("inputDesc").addEventListener("input", actualizarContador, false);
+    document.getElementById("formPeligro").addEventListener("submit", guardarNuevoReporte, false);
+
+    document.getElementById("filtroMapa").addEventListener("change", renderizarTodo, false);
+    document.getElementById("buscarMapa").addEventListener("input", renderizarTodo, false);
+    document.getElementById("btnCentrarMapa").addEventListener("click", centrarEnUbicacion, false);
+    document.getElementById("btnRefrescarCalle").addEventListener("click", function() {
+      forzarLecturaGps(false, null, null);
+    }, false);
+
+    var tabs = document.querySelectorAll(".tab-alerta");
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener("click", function() {
+        for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove("activo");
+        this.classList.add("activo");
+        filtroTabAlertas = this.getAttribute("data-tab");
+        renderizarTodo();
+      }, false);
+    }
+
+    document.getElementById("btnCerrarModal").addEventListener("click", cerrarModalActualizar, false);
+    document.getElementById("btnGuardarActualizacion").addEventListener("click", guardarActualizacionAlerta, false);
+    var opcionesEst = document.querySelectorAll(".opcion-est");
+    for (var o = 0; o < opcionesEst.length; o++) {
+      opcionesEst[o].addEventListener("click", function() {
+        seleccionarEstadoModal(this.getAttribute("data-estado"));
+      }, false);
+    }
+
+    var botonesNav = document.querySelectorAll("[data-ir]");
+    for (var i = 0; i < botonesNav.length; i++) {
+      botonesNav[i].addEventListener("click", function() {
+        irA(this.getAttribute("data-ir"));
+      }, false);
+    }
+
+    if (canalAdmin) {
+      canalAdmin.addEventListener("message", function(evento) {
+        if (!evento.data) return;
+        if (evento.data.tipoAviso === "nuevo_registro") {
+          avisosAdmin = JSON.parse(localStorage.getItem("entornoSeguro_avisosAdmin")) || avisosAdmin;
+          if (esAdminActual()) {
+            renderizarTodo();
+            notificarAdmin(
+              "Nuevo usuario registrado",
+              evento.data.nombre + " (" + evento.data.correo + ") se acaba de registrar."
+            );
+          }
+        } else if (evento.data.tipoAviso === "cambio_comentario") {
+          reportes = JSON.parse(localStorage.getItem("entornoSeguro_reportes")) || reportes;
+          if (esAdminActual()) {
+            renderizarTodo();
+            notificarAdmin(
+              "Actualización por comentario",
+              evento.data.autor + " comentó en " + evento.data.tipo + " -> Etiqueta: " + evento.data.estado
+            );
+          }
+        }
+      }, false);
+    }
+
+    iniciarSincronizacionNube();
+
+    if (obtenerSesionActiva()) {
+      aplicarDatosUsuario();
+      irA("inicio");
+      iniciarRastreoTiempoReal();
+    } else {
+      irA("login");
+    }
+  }
+
+  function detectarEtiquetaDesdeComentario(texto, estadoActual) {
+    var t = texto.toLowerCase();
+
+    var resueltoClaves = [
+      "ya se resolvio", "ya se resolvió", "ya quedo", "ya quedó",
+      "ya lo arreglaron", "ya arreglaron", "ya lo repararon", "ya repararon",
+      "solucionado", "resuelto", "ya taparon", "ya lo taparon",
+      "ya no hay riesgo", "sin peligro", "ya esta limpio", "ya está limpio"
+    ];
+
+    var procesoClaves = [
+      "en proceso", "estan trabajando", "están trabajando",
+      "ya vinieron", "lo estan viendo", "lo están viendo",
+      "lo estan revisando", "lo están revisando", "en camino",
+      "ya reportaron", "atendiendo"
+    ];
+
+    var riesgoClaves = [
+      "sigue igual", "sigue ahi", "sigue ahí", "sigue peligroso",
+      "no han venido", "no lo han arreglado", "sigue sin luz",
+      "sigue abierta", "sigue inundado", "sigue el riesgo", "peligro"
+    ];
+
+    for (var i = 0; i < resueltoClaves.length; i++) {
+      if (t.indexOf(resueltoClaves[i]) !== -1) return "Atendido / Solucionado";
+    }
+    for (var j = 0; j < procesoClaves.length; j++) {
+      if (t.indexOf(procesoClaves[j]) !== -1) return "En proceso de atención";
+    }
+    for (var k = 0; k < riesgoClaves.length; k++) {
+      if (t.indexOf(riesgoClaves[k]) !== -1) return "Riesgo";
+    }
+    return estadoActual || "Riesgo";
+  }
+
+  function pedirPermisoNotificaciones() {
+    if (!("Notification" in window)) {
+      mostrarToastAviso("Aviso", "Tu navegador no soporta notificaciones emergentes.");
+      return;
+    }
+    Notification.requestPermission().then(function(permiso) {
+      if (permiso === "granted") {
+        mostrarToastAviso("Notificaciones activadas", "Recibirás avisos nuevos directamente aquí.");
+      }
+    });
+  }
+
+  function notificarAdmin(titulo, detalle) {
+    if (!esAdminActual()) return;
+    mostrarToastAviso(titulo, detalle);
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification(titulo, { body: detalle });
+      } catch (e) {}
+    }
+  }
+
+  function enviarANube(ruta, datos) {
+    if (!FIREBASE_URL) return;
+    var base = FIREBASE_URL.replace(/\/$/, "");
+    fetch(base + "/" + ruta + ".json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos)
+    }).catch(function() {});
+  }
+
+  function guardarEstadoReportesEnNube() {
+    if (!FIREBASE_URL) return;
+    var base = FIREBASE_URL.replace(/\/$/, "");
+    fetch(base + "/reportes_lista.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(reportes)
+    }).catch(function() {});
+  }
+
+  function iniciarSincronizacionNube() {
+    if (!FIREBASE_URL) return;
+    var base = FIREBASE_URL.replace(/\/$/, "");
+    clearInterval(intervaloNube);
+    intervaloNube = setInterval(function() {
+      fetch(base + "/reportes_lista.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (Array.isArray(data) && data.length > 0) {
+            reportes = data;
+            guardarReportes();
+            if (obtenerSesionActiva()) renderizarTodo();
+          }
+        })
+        .catch(function() {});
+
+      if (esAdminActual()) {
+        fetch(base + "/avisos_admin.json")
+          .then(function(r) { return r.json(); })
+          .then(function(obj) {
+            if (!obj || typeof obj !== "object") return;
+            var listaNube = Object.keys(obj).map(function(k) { return obj[k]; });
+            if (listaNube.length > avisosAdmin.length) {
+              var ultimo = listaNube[listaNube.length - 1];
+              avisosAdmin = listaNube.reverse();
+              localStorage.setItem("entornoSeguro_avisosAdmin", JSON.stringify(avisosAdmin));
+              renderizarTodo();
+              notificarAdmin(
+                "Nuevo usuario registrado",
+                (ultimo.nombre || "Usuario") + " (" + (ultimo.correo || "") + ") se registró."
+              );
+            }
+          })
+          .catch(function() {});
+      }
+    }, 5000);
+  }
+
+  function resolverNombreCalle(lat, lng, callback) {
+    if (
+      ultimaCalleResuelta &&
+      typeof ultimaLatGeocodificada === "number" &&
+      typeof ultimaLngGeocodificada === "number"
+    ) {
+      var movidoKm = calcularDistanciaKm(lat, lng, ultimaLatGeocodificada, ultimaLngGeocodificada);
+      if (movidoKm !== null && movidoKm < 0.025) {
+        callback(ultimaCalleResuelta);
+        return;
+      }
+    }
+
+    var url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+      encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lng) + "&zoom=18&addressdetails=1";
+
+    fetch(url, { headers: { "Accept": "application/json" } })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var addr = data && data.address ? data.address : {};
+        var calle = addr.road || addr.pedestrian || addr.footway || addr.street || addr.neighbourhood || "";
+        var numero = addr.house_number ? (" #" + addr.house_number) : "";
+        var colonia = addr.suburb || addr.neighbourhood || addr.city_district || addr.town || addr.city || "";
+
+        var textoFinal = "";
+        if (calle && colonia) {
+          textoFinal = calle + numero + ", " + colonia;
+        } else if (calle) {
+          textoFinal = calle + numero;
+        } else if (colonia) {
+          textoFinal = colonia;
+        } else if (data && data.display_name) {
+          textoFinal = data.display_name.split(",").slice(0, 2).join(", ");
+        } else {
+          textoFinal = "Lat " + lat.toFixed(5) + ", Lon " + lng.toFixed(5);
+        }
+
+        ultimaCalleResuelta = textoFinal;
+        ultimaLatGeocodificada = lat;
+        ultimaLngGeocodificada = lng;
+        callback(textoFinal);
+      })
+      .catch(function() {
+        callback("Lat " + lat.toFixed(5) + ", Lon " + lng.toFixed(5));
+      });
+  }
+
+  function actualizarInterfazConPosicion(pos, llenarInputReporte, idMsg, idInput, recentrarMapa) {
+    var nuevaLat = pos.coords.latitude;
+    var nuevaLng = pos.coords.longitude;
+    var precisionM = Math.round(pos.coords.accuracy || 0);
+
+    coordsUsuario = [nuevaLat, nuevaLng];
+    tieneGpsReal = true;
+
+    resolverNombreCalle(nuevaLat, nuevaLng, function(nombreCalle) {
+      var etiquetaPrecision = precisionM > 0 ? (" (±" + precisionM + " m)") : "";
+      calleActualTexto = nombreCalle + etiquetaPrecision;
+
+      var elCalle = document.getElementById("textoCalleActual");
+      var elInicio = document.getElementById("subtituloCalleInicio");
+      var elMsg = idMsg ? document.getElementById(idMsg) : null;
+
+      if (elCalle) elCalle.textContent = calleActualTexto;
+      if (elInicio) elInicio.textContent = "📍 " + nombreCalle;
+      if (llenarInputReporte && idInput) {
+        var campoUb = document.getElementById(idInput);
+        if (campoUb && !campoUb.dataset.editadoManual) {
+          campoUb.value = nombreCalle;
+        }
+      }
+      if (elMsg) elMsg.textContent = "GPS activo en tiempo real" + etiquetaPrecision + ".";
+
+      if (mapaInstancia && recentrarMapa) {
+        mapaInstancia.setView(coordsUsuario, 16);
+      }
+      renderizarTodo();
+    });
+  }
+
+  function manejarErrorGps(err, idMsg) {
+    var elCalle = document.getElementById("textoCalleActual");
+    var elInicio = document.getElementById("subtituloCalleInicio");
+    var elMsg = idMsg ? document.getElementById(idMsg) : null;
+
+    var motivo = "No se pudo obtener la ubicación GPS.";
+    if (err && err.code === 1) {
+      motivo = "Permiso de ubicación denegado. Actívalo en tu navegador o celular.";
+    } else if (err && err.code === 2) {
+      motivo = "Señal GPS no disponible en este momento.";
+    } else if (err && err.code === 3) {
+      motivo = "El GPS tardó en responder. Toca Refrescar o escribe tu calle.";
+    }
+
+    if (!tieneGpsReal) {
+      calleActualTexto = motivo;
+      if (elCalle) elCalle.textContent = motivo;
+      if (elInicio) elInicio.textContent = "📍 " + motivo;
+    }
+    if (elMsg) elMsg.textContent = motivo + " Puedes escribir tu calle manualmente.";
+  }
+
+  function iniciarRastreoTiempoReal() {
+    var elCalle = document.getElementById("textoCalleActual");
+    var elInicio = document.getElementById("subtituloCalleInicio");
+
+    if (!navigator.geolocation) {
+      calleActualTexto = "GPS no disponible en este navegador.";
+      if (elCalle) elCalle.textContent = calleActualTexto;
+      if (elInicio) elInicio.textContent = calleActualTexto;
+      return;
+    }
+
+    if (watchGpsId !== null) {
+      navigator.geolocation.clearWatch(watchGpsId);
+    }
+
+    // Lectura rápida inicial
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        actualizarInterfazConPosicion(pos, false, null, null, true);
+      },
+      function(err) {
+        manejarErrorGps(err, null);
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 10000 }
+    );
+
+    // Rastreo continuo en tiempo real al moverse
+    watchGpsId = navigator.geolocation.watchPosition(
+      function(pos) {
+        actualizarInterfazConPosicion(pos, false, null, null, false);
+      },
+      function(err) {
+        manejarErrorGps(err, null);
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 2000 }
+    );
+  }
+
+  function forzarLecturaGps(llenarInputReporte, idMsg, idInput) {
+    var elCalle = document.getElementById("textoCalleActual");
+    var elMsg = idMsg ? document.getElementById(idMsg) : null;
+
+    if (!navigator.geolocation) {
+      manejarErrorGps({ code: 2 }, idMsg);
+      return;
+    }
+
+    if (llenarInputReporte && idInput) {
+      document.getElementById(idInput).dataset.editadoManual = "";
+    }
+    if (elCalle) elCalle.textContent = "Actualizando posición en tiempo real...";
+    if (elMsg) elMsg.textContent = "Buscando tu ubicación actual...";
+
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        actualizarInterfazConPosicion(pos, llenarInputReporte, idMsg, idInput, true);
+      },
+      function(err) {
+        manejarErrorGps(err, idMsg);
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+    );
+  }
+
+  function calcularDistanciaKm(lat1, lon1, lat2, lon2) {
+    if (typeof lat2 !== "number" || typeof lon2 !== "number") return null;
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  function formatoDistancia(rep) {
+    if (!tieneGpsReal || typeof rep.lat !== "number" || typeof rep.lng !== "number") return "";
+    var km = calcularDistanciaKm(coordsUsuario[0], coordsUsuario[1], rep.lat, rep.lng);
+    if (km === null) return "";
+    if (km < 1) {
+      return " · a " + Math.max(10, Math.round(km * 1000)) + " m de ti";
+    }
+    return " · a " + km.toFixed(1) + " km de ti";
+  }
+
+  function inicializarMapaSiHaceFalta() {
+    if (mapaInstancia || typeof L === "undefined") return;
+    mapaInstancia = L.map("mapaLeaflet", {
+      zoomControl: false,
+      attributionControl: false
+    }).setView(coordsUsuario, 15);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19
+    }).addTo(mapaInstancia);
+
+    L.control.zoom({ position: "bottomright" }).addTo(mapaInstancia);
+    capaMarcadores = L.layerGroup().addTo(mapaInstancia);
+  }
+
+  function centrarEnUbicacion() {
+    forzarLecturaGps(false, null, null);
+    if (mapaInstancia) mapaInstancia.setView(coordsUsuario, 16);
+  }
+
+  function obtenerSesionActiva() {
+    try {
+      return JSON.parse(localStorage.getItem("entornoSeguro_sesion"));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function esAdminActual() {
+    var sesion = obtenerSesionActiva();
+    return Boolean(sesion && sesion.correo === CORREO_ADMIN);
+  }
+
+  function mostrarToastAviso(titulo, detalle) {
+    var toast = document.getElementById("toastAviso");
+    document.getElementById("toastTitulo").textContent = titulo;
+    document.getElementById("toastDetalle").textContent = detalle;
+    toast.style.display = "block";
+    clearTimeout(temporizadorToast);
+    temporizadorToast = setTimeout(function() {
+      toast.style.display = "none";
+    }, 4000);
+  }
+
+  function limpiarTexto(texto) {
+    return String(texto).replace(/[&<>"]/g, function(letra) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[letra];
+    });
+  }
+
+  function mostrarMensajeAuth(texto) {
+    document.getElementById("mensajeAuth").textContent = texto;
+  }
+
+  function togglePass() {
+    var input = document.getElementById("authPass");
+    input.type = (input.type === "password") ? "text" : "password";
+  }
+
+  function alternarRegistro() {
+    modoRegistro = !modoRegistro;
+    mostrarMensajeAuth("");
+    document.getElementById("campoNombre").style.display = modoRegistro ? "block" : "none";
+    document.getElementById("btnAccionAuth").textContent = modoRegistro ? "Registrarse y continuar" : "Iniciar sesión";
+    document.getElementById("textoToggleCuenta").textContent = modoRegistro ? "¿Ya tienes cuenta registrada?" : "¿No tienes cuenta?";
+    document.getElementById("btnToggleRegistro").textContent = modoRegistro ? "Volver a iniciar sesión" : "Registrarse";
+  }
+
+  function registrarAvisoParaAdmin(nombre, correo) {
+    if (correo === CORREO_ADMIN) return;
+    var nuevoAviso = {
+      id: Date.now(),
+      nombre: nombre,
+      correo: correo,
+      hora: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    };
+    avisosAdmin.unshift(nuevoAviso);
+    localStorage.setItem("entornoSeguro_avisosAdmin", JSON.stringify(avisosAdmin));
+    enviarANube("avisos_admin", nuevoAviso);
+
+    if (canalAdmin) {
+      canalAdmin.postMessage({
+        tipoAviso: "nuevo_registro",
+        nombre: nombre,
+        correo: correo
+      });
+    }
+  }
+
+  function limpiarAvisosAdmin() {
+    if (!esAdminActual()) return;
+    avisosAdmin = [];
+    localStorage.setItem("entornoSeguro_avisosAdmin", JSON.stringify(avisosAdmin));
+    renderizarTodo();
+  }
+
+  function procesarAuth(evento) {
+    evento.preventDefault();
+    mostrarMensajeAuth("");
+
+    var nombre = document.getElementById("regNombre").value.trim();
+    var correo = document.getElementById("authCorreo").value.trim().toLowerCase();
+    var pass = document.getElementById("authPass").value;
+
+    var patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!correo || !patronCorreo.test(correo)) {
+      mostrarMensajeAuth("Ingresa un correo electrónico válido.");
+      return;
+    }
+    if (!pass || pass.length < 6) {
+      mostrarMensajeAuth("La contraseña debe tener al menos 6 caracteres.");
+      return;
+    }
+
+    if (modoRegistro) {
+      if (nombre.length < 2) {
+        mostrarMensajeAuth("Escribe tu nombre para registrarte.");
+        return;
+      }
+
+      var existe = cuentas.some(function(c) { return c.correo === correo; });
+      if (existe) {
+        mostrarMensajeAuth("Ese correo ya está registrado. Inicia sesión.");
+        return;
+      }
+
+      var nuevaCuenta = { nombre: nombre, correo: correo, pass: pass };
+      cuentas.push(nuevaCuenta);
+      localStorage.setItem("entornoSeguro_cuentas", JSON.stringify(cuentas));
+      enviarANube("usuarios", { nombre: nombre, correo: correo, fecha: new Date().toISOString() });
+
+      registrarAvisoParaAdmin(nuevaCuenta.nombre, nuevaCuenta.correo);
+
+      localStorage.setItem("entornoSeguro_sesion", JSON.stringify({
+        nombre: nuevaCuenta.nombre,
+        correo: nuevaCuenta.correo
+      }));
+
+      document.getElementById("formAuth").reset();
+      modoRegistro = false;
+      document.getElementById("campoNombre").style.display = "none";
+      document.getElementById("btnAccionAuth").textContent = "Iniciar sesión";
+      document.getElementById("textoToggleCuenta").textContent = "¿No tienes cuenta?";
+      document.getElementById("btnToggleRegistro").textContent = "Registrarse";
+
+      aplicarDatosUsuario();
+      irA("inicio");
+      iniciarRastreoTiempoReal();
+    } else {
+      var cuentaEncontrada = cuentas.find(function(c) {
+        return c.correo === correo && c.pass === pass;
+      });
+
+      if (!cuentaEncontrada) {
+        mostrarMensajeAuth("Correo o contraseña incorrectos. Si no tienes cuenta, regístrate.");
+        return;
+      }
+
+      localStorage.setItem("entornoSeguro_sesion", JSON.stringify({
+        nombre: cuentaEncontrada.nombre,
+        correo: cuentaEncontrada.correo
+      }));
+
+      document.getElementById("formAuth").reset();
+      aplicarDatosUsuario();
+      irA("inicio");
+      iniciarRastreoTiempoReal();
+    }
+  }
+
+  function cerrarSesion() {
+    if (watchGpsId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchGpsId);
+      watchGpsId = null;
+    }
+    localStorage.removeItem("entornoSeguro_sesion");
+    mostrarMensajeAuth("Sesión cerrada. Inicia sesión o regístrate para continuar.");
+    irA("login");
+  }
+
+  function aplicarDatosUsuario() {
+    var user = obtenerSesionActiva();
+    if (!user) return;
+    var inicial = limpiarTexto(user.nombre.charAt(0).toUpperCase());
+    var nombreLimpio = limpiarTexto(user.nombre);
+    var correoLimpio = limpiarTexto(user.correo);
+
+    document.getElementById("saludoUsuario").textContent = "Hola, " + nombreLimpio + " 👋";
+    document.getElementById("avatarInicial").textContent = inicial;
+    document.getElementById("perfilAvatar").textContent = inicial;
+    document.getElementById("perfilNombre").textContent = nombreLimpio;
+    document.getElementById("perfilCorreo").textContent = correoLimpio;
+  }
+
+  function irA(idPantalla) {
+    var sesion = obtenerSesionActiva();
+    var destino = (!sesion && idPantalla !== "login") ? "login" : idPantalla;
+
+    var pantallas = document.querySelectorAll(".pantalla");
+    for (var i = 0; i < pantallas.length; i++) {
+      pantallas[i].classList.remove("activa");
+    }
+    var objetivo = document.getElementById(destino) || document.getElementById("login");
+    objetivo.classList.add("activa");
+
+    var nav = document.getElementById("bottomNav");
+    nav.style.display = (destino === "login" || !sesion) ? "none" : "grid";
+
+    var items = document.querySelectorAll(".nav-item");
+    for (var j = 0; j < items.length; j++) {
+      items[j].classList.remove("activo");
+    }
+    var navActivo = document.getElementById("nav-" + destino);
+    if (navActivo) navActivo.classList.add("activo");
+
+    if (sesion) {
+      renderizarTodo();
+      if (destino === "reportar") {
+        forzarLecturaGps(true, "msgGps", "inputUbicacion");
+      }
+      if (destino === "mapa") {
+        setTimeout(function() {
+          inicializarMapaSiHaceFalta();
+          if (mapaInstancia) mapaInstancia.invalidateSize();
+          renderizarTodo();
+        }, 60);
+      }
+    }
+  }
+
+  function cargarFoto(evento) {
+    var archivo = evento.target.files[0];
+    if (!archivo) return;
+    var lector = new FileReader();
+    lector.addEventListener("load", function(e) {
+      fotoBase64Actual = e.target.result;
+      var img = document.getElementById("imgPreview");
+      img.src = fotoBase64Actual;
+      img.style.display = "block";
+      document.getElementById("textoPlaceholderFoto").style.display = "none";
+      document.getElementById("btnQuitarFoto").style.display = "block";
+    }, false);
+    lector.readAsDataURL(archivo);
+  }
+
+  function quitarFoto() {
+    fotoBase64Actual = "";
+    document.getElementById("inputFoto").value = "";
+    document.getElementById("imgPreview").style.display = "none";
+    document.getElementById("textoPlaceholderFoto").style.display = "block";
+    document.getElementById("btnQuitarFoto").style.display = "none";
+  }
+
+  function actualizarContador() {
+    document.getElementById("numChars").textContent = document.getElementById("inputDesc").value.length;
+  }
+
+  function guardarNuevoReporte(evento) {
+    evento.preventDefault();
+    var sesion = obtenerSesionActiva();
+    if (!sesion) {
+      irA("login");
+      return;
+    }
+
+    var horaActual = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    var descTexto = document.getElementById("inputDesc").value.trim();
+
+    var nuevo = {
+      id: Date.now(),
+      tipo: document.getElementById("tipoPeligro").value,
+      ubicacion: document.getElementById("inputUbicacion").value.trim(),
+      descripcion: descTexto,
+      tiempo: "Hoy " + horaActual,
+      estado: "Riesgo",
+      comentarios: [
+        { autor: sesion.nombre, texto: descTexto, hora: horaActual }
+      ],
+      foto: fotoBase64Actual,
+      lat: coordsUsuario[0],
+      lng: coordsUsuario[1]
+    };
+
+    reportes.unshift(nuevo);
+    guardarReportes();
+    guardarEstadoReportesEnNube();
+
+    document.getElementById("formPeligro").reset();
+    document.getElementById("inputUbicacion").dataset.editadoManual = "";
+    quitarFoto();
+    actualizarContador();
+    document.getElementById("msgGps").textContent = "";
+    mostrarToastAviso("Reporte publicado", "Ya aparece en las alertas y en el mapa.");
+    irA("alertas");
+  }
+
+  function agregarComentarioYEvaluarEtiqueta(idReporte, textoComentario) {
+    var limpio = textoComentario.trim();
+    if (!limpio) return;
+    var sesion = obtenerSesionActiva();
+    var autor = sesion ? sesion.nombre : "Usuario";
+    var hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    var tipoReporte = "";
+    var nuevoEstado = "Riesgo";
+
+    for (var i = 0; i < reportes.length; i++) {
+      if (reportes[i].id === idReporte) {
+        tipoReporte = reportes[i].tipo;
+        if (!Array.isArray(reportes[i].comentarios)) {
+          reportes[i].comentarios = [];
+        }
+        reportes[i].comentarios.push({
+          autor: autor,
+          texto: limpio,
+          hora: hora
+        });
+        nuevoEstado = detectarEtiquetaDesdeComentario(limpio, reportes[i].estado);
+        reportes[i].estado = nuevoEstado;
+        break;
+      }
+    }
+
+    guardarReportes();
+    guardarEstadoReportesEnNube();
+    renderizarTodo();
+
+    if (canalAdmin) {
+      canalAdmin.postMessage({
+        tipoAviso: "cambio_comentario",
+        autor: autor,
+        tipo: tipoReporte,
+        estado: nuevoEstado
+      });
+    }
+
+    notificarAdmin(
+      "Comentario en " + tipoReporte,
+      autor + " comentó. Etiqueta actual: " + nuevoEstado
+    );
+
+    if (!esAdminActual()) {
+      mostrarToastAviso("Comentario publicado", "Etiqueta actual: " + nuevoEstado);
+    }
+  }
+
+  function abrirModalActualizar(id) {
+    var rep = reportes.find(function(r) { return r.id === id; });
+    if (!rep) return;
+    reporteEditandoId = id;
+    document.getElementById("modalTituloAlerta").textContent = "Etiqueta: " + rep.tipo;
+    document.getElementById("modalSubtituloAlerta").textContent = rep.ubicacion;
+    document.getElementById("inputNotaSeguimiento").value = "";
+    seleccionarEstadoModal(rep.estado || "Riesgo");
+    document.getElementById("modalActualizar").classList.add("abierto");
+  }
+
+  function cerrarModalActualizar() {
+    reporteEditandoId = null;
+    document.getElementById("modalActualizar").classList.remove("abierto");
+  }
+
+  function seleccionarEstadoModal(estado) {
+    estadoSeleccionadoModal = estado;
+    var botones = document.querySelectorAll(".opcion-est");
+    for (var i = 0; i < botones.length; i++) {
+      var esEste = botones[i].getAttribute("data-estado") === estado;
+      botones[i].classList.toggle("seleccionada", esEste);
+    }
+  }
+
+  function guardarActualizacionAlerta() {
+    if (!reporteEditandoId) return;
+    var sesion = obtenerSesionActiva();
+    var quien = sesion ? sesion.nombre : "Administradora";
+    var notaNueva = document.getElementById("inputNotaSeguimiento").value.trim();
+    var hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    for (var i = 0; i < reportes.length; i++) {
+      if (reportes[i].id === reporteEditandoId) {
+        reportes[i].estado = estadoSeleccionadoModal;
+        if (!Array.isArray(reportes[i].comentarios)) {
+          reportes[i].comentarios = [];
+        }
+        var mensaje = notaNueva || ("Etiqueta actualizada a: " + estadoSeleccionadoModal);
+        reportes[i].comentarios.push({
+          autor: quien,
+          texto: mensaje,
+          hora: hora
+        });
+        break;
+      }
+    }
+
+    guardarReportes();
+    guardarEstadoReportesEnNube();
+    cerrarModalActualizar();
+    renderizarTodo();
+    mostrarToastAviso("Etiqueta actualizada", "Estado: " + estadoSeleccionadoModal);
+  }
+
+  function guardarReportes() {
+    localStorage.setItem("entornoSeguro_reportes", JSON.stringify(reportes));
+  }
+
+  function claseBadge(estado) {
+    if (estado === "Atendido / Solucionado") return "est-Atendido";
+    if (estado === "En proceso de atención") return "est-Proceso";
+    return "est-Riesgo";
+  }
+
+  function crearTarjetaHTML(r, mostrarCajaComentarios) {
+    var estadoActual = r.estado || "Riesgo";
+    var visual = r.foto
+      ? '<img src="' + r.foto + '" class="miniatura" alt="Evidencia del reporte">'
+      : '<div class="miniatura">' + (estadoActual === "Atendido / Solucionado" ? "✅" : (estadoActual === "En proceso de atención" ? "🛠️" : "⚠️")) + "</div>";
+
+    var comentarios = Array.isArray(r.comentarios) ? r.comentarios : [];
+    var comentariosHTML = "";
+
+    if (mostrarCajaComentarios) {
+      var itemsHtml = comentarios.length > 0
+        ? comentarios.map(function(c) {
+            return '<div class="comentario-item">' +
+              "<strong>" + limpiarTexto(c.autor) + ":</strong> " + limpiarTexto(c.texto) +
+              '<span class="comentario-meta">' + limpiarTexto(c.hora) + "</span>" +
+            "</div>";
+          }).join("")
+        : '<div class="comentario-item" style="color:#64748b;">Aún no hay comentarios. Escribe si ya se resolvió o sigue igual.</div>';
+
+      comentariosHTML = '<div class="bloque-comentarios">' +
+        itemsHtml +
+        '<form class="form-comentario" data-form-comentario="' + r.id + '">' +
+          '<input type="text" placeholder="Comentar si ya se resolvió, está en proceso o sigue igual..." maxlength="160" required>' +
+          '<button type="submit">Comentar</button>' +
+        "</form>" +
+      "</div>";
+    } else if (comentarios.length > 0) {
+      var ultimoCom = comentarios[comentarios.length - 1];
+      comentariosHTML = '<div class="bloque-comentarios">' +
+        '<div class="comentario-item"><strong>' + limpiarTexto(ultimoCom.autor) + ":</strong> " + limpiarTexto(ultimoCom.texto) + "</div>" +
+      "</div>";
+    }
+
+    return '<article class="tarjeta-reporte">' +
+      '<div class="tarjeta-fila">' +
+        visual +
+        '<div class="info-rep">' +
+          "<h4>" + limpiarTexto(r.tipo) + "</h4>" +
+          "<p>" + limpiarTexto(r.ubicacion) + "</p>" +
+          '<time class="tiempo">' + limpiarTexto(r.tiempo) + limpiarTexto(formatoDistancia(r)) + "</time>" +
+        "</div>" +
+        '<span class="badge ' + claseBadge(estadoActual) + '">' + limpiarTexto(estadoActual) + "</span>" +
+      "</div>" +
+      comentariosHTML +
+      '<div class="acciones-tarjeta">' +
+        '<small style="color:#64748b; font-size:11px;">' + comentarios.length + " comentario(s)</small>" +
+        '<button type="button" class="btn-actualizar-alerta" data-actualizar-id="' + r.id + '">Ajustar etiqueta</button>' +
+      "</div>" +
+    "</article>";
+  }
+
+  function crearTarjetaRegistroAdminHTML(aviso) {
+    return '<article class="tarjeta-reporte">' +
+      '<div class="tarjeta-fila">' +
+        '<div class="miniatura" style="background:#dbeafe;">👤</div>' +
+        '<div class="info-rep">' +
+          "<h4>Nuevo registro: " + limpiarTexto(aviso.nombre) + "</h4>" +
+          "<p>" + limpiarTexto(aviso.correo) + "</p>" +
+          '<time class="tiempo">' + limpiarTexto(aviso.hora) + "</time>" +
+        "</div>" +
+        '<span class="badge est-Atendido">Nuevo</span>' +
+      "</div>" +
+    "</article>";
+  }
+
+  function activarEventosTarjetas() {
+    var botones = document.querySelectorAll("[data-actualizar-id]");
+    for (var i = 0; i < botones.length; i++) {
+      botones[i].addEventListener("click", function() {
+        abrirModalActualizar(Number(this.getAttribute("data-actualizar-id")));
+      }, false);
+    }
+
+    var formsCom = document.querySelectorAll("[data-form-comentario]");
+    for (var f = 0; f < formsCom.length; f++) {
+      formsCom[f].addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var idRep = Number(this.getAttribute("data-form-comentario"));
+        var input = this.querySelector("input");
+        agregarComentarioYEvaluarEtiqueta(idRep, input.value);
+        input.value = "";
+      }, false);
+    }
+  }
+
+  function renderizarTodo() {
+    var admin = esAdminActual();
+    var filtro = document.getElementById("filtroMapa").value;
+    var textoBusqueda = document.getElementById("buscarMapa").value.trim().toLowerCase();
+
+    var listaInicio = document.getElementById("listaInicio");
+    var listaAlertas = document.getElementById("listaAlertas");
+    var listaMapa = document.getElementById("listaMapa");
+
+    var badgeAdmin = document.getElementById("badgeAvisosAdmin");
+    var bloqueAdminInicio = document.getElementById("bloqueAvisosAdmin");
+    var seccionAdminAlertas = document.getElementById("seccionAdminEnAlertas");
+
+    if (admin) {
+      badgeAdmin.style.display = avisosAdmin.length > 0 ? "inline-block" : "none";
+      badgeAdmin.textContent = avisosAdmin.length;
+      bloqueAdminInicio.style.display = avisosAdmin.length > 0 ? "block" : "none";
+      seccionAdminAlertas.style.display = avisosAdmin.length > 0 ? "block" : "none";
+      document.getElementById("listaRegistrosAdmin").innerHTML = avisosAdmin.slice(0, 2).map(crearTarjetaRegistroAdminHTML).join("");
+      document.getElementById("listaAlertasAdmin").innerHTML = avisosAdmin.map(crearTarjetaRegistroAdminHTML).join("");
+    } else {
+      badgeAdmin.style.display = "none";
+      bloqueAdminInicio.style.display = "none";
+      seccionAdminAlertas.style.display = "none";
+      document.getElementById("listaRegistrosAdmin").innerHTML = "";
+      document.getElementById("listaAlertasAdmin").innerHTML = "";
+    }
+
+    var cntRiesgo = reportes.filter(function(r) { return (r.estado || "Riesgo") === "Riesgo"; }).length;
+    var cntProceso = reportes.filter(function(r) { return r.estado === "En proceso de atención"; }).length;
+    var cntSol = reportes.filter(function(r) { return r.estado === "Atendido / Solucionado"; }).length;
+
+    var tabs = document.querySelectorAll(".tab-alerta");
+    for (var t = 0; t < tabs.length; t++) {
+      var tipoTab = tabs[t].getAttribute("data-tab");
+      if (tipoTab === "Todos") tabs[t].textContent = "Todos (" + reportes.length + ")";
+      if (tipoTab === "Riesgo") tabs[t].textContent = "Riesgo (" + cntRiesgo + ")";
+      if (tipoTab === "En proceso de atención") tabs[t].textContent = "Proceso (" + cntProceso + ")";
+      if (tipoTab === "Atendido / Solucionado") tabs[t].textContent = "Listo (" + cntSol + ")";
+    }
+
+    var alertasFiltradas = reportes.filter(function(r) {
+      if (filtroTabAlertas === "Todos") return true;
+      return (r.estado || "Riesgo") === filtroTabAlertas;
+    });
+
+    listaInicio.innerHTML = reportes.slice(0, 2).map(function(r) {
+      return crearTarjetaHTML(r, false);
+    }).join("");
+
+    listaAlertas.innerHTML = alertasFiltradas.length > 0
+      ? alertasFiltradas.map(function(r) { return crearTarjetaHTML(r, true); }).join("")
+      : '<p style="text-align:center; color:#64748b; font-size:13px; padding:18px 0;">No hay reportes en esta etiqueta.</p>';
+
+    document.getElementById("contadorAportes").textContent = reportes.length + " reportes en la comunidad";
+
+    var filtrados = reportes.filter(function(r) {
+      var estadoRep = r.estado || "Riesgo";
+      var cumpleEstado = (filtro === "Todos") || (estadoRep === filtro);
+      var cumpleTexto = !textoBusqueda ||
+        r.tipo.toLowerCase().indexOf(textoBusqueda) !== -1 ||
+        r.ubicacion.toLowerCase().indexOf(textoBusqueda) !== -1 ||
+        r.descripcion.toLowerCase().indexOf(textoBusqueda) !== -1;
+      return cumpleEstado && cumpleTexto;
+    });
+
+    listaMapa.innerHTML = filtrados.map(function(r) {
+      return crearTarjetaHTML(r, true);
+    }).join("");
+    activarEventosTarjetas();
+
+    if (mapaInstancia && capaMarcadores) {
+      capaMarcadores.clearLayers();
+
+      var iconoUsuario = L.divIcon({
+        className: "",
+        html: '<div class="mi-ubicacion-gmaps" title="Tu ubicación actual"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      var marcadorYo = L.marker(coordsUsuario, { icon: iconoUsuario }).addTo(capaMarcadores);
+      marcadorYo.on("click", function() {
+        var popup = document.getElementById("popupMapa");
+        popup.style.display = "block";
+        popup.innerHTML = "<strong>Tu ubicación actual</strong><br><small>" + limpiarTexto(calleActualTexto) + "</small>";
+      });
+
+      for (var i = 0; i < filtrados.length; i++) {
+        (function(rep) {
+          var est = rep.estado || "Riesgo";
+          var clasePin = (est === "Atendido / Solucionado")
+            ? "pin-atendido"
+            : ((est === "En proceso de atención") ? "pin-proceso" : "pin-riesgo");
+          var simbolo = (est === "Atendido / Solucionado") ? "✓" : ((est === "En proceso de atención") ? "⋯" : "!");
+          var iconoPin = L.divIcon({
+            className: "",
+            html: '<div class="pin-gmaps ' + clasePin + '"><span>' + simbolo + "</span></div>",
+            iconSize: [30, 30],
+            iconAnchor: [15, 30]
+          });
+
+          var lat = rep.lat || (coordsUsuario[0] + 0.002);
+          var lng = rep.lng || (coordsUsuario[1] + 0.002);
+
+          var marker = L.marker([lat, lng], { icon: iconoPin }).addTo(capaMarcadores);
+          marker.on("click", function() {
+            var popup = document.getElementById("popupMapa");
+            popup.style.display = "block";
+            popup.innerHTML = "<strong>" + limpiarTexto(rep.tipo) + "</strong> (" + limpiarTexto(est) + ")<br>" +
+              "<small>" + limpiarTexto(rep.ubicacion) + limpiarTexto(formatoDistancia(rep)) + " · " + limpiarTexto(rep.tiempo) + "</small>";
+          });
+        })(filtrados[i]);
+      }
+    }
+  }
+
+  window.addEventListener("load", iniciar, false);
+</script>
+</body>
+</html>
