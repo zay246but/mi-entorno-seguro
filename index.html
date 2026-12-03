@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Mi Entorno Seguro: aplicación comunitaria para reportar y prevenir riesgos">
 <meta name="keywords" content="HTML5, CSS3, Javascript, seguridad comunitaria, mapa de riesgos">
 <title>Mi Entorno Seguro</title>
@@ -18,6 +19,11 @@
     display: block;
   }
 
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
   body {
     background:
       radial-gradient(circle at top left, rgba(59, 130, 246, 0.28), transparent 45%),
@@ -26,27 +32,30 @@
     color: #1e2d3d;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .app {
     width: 100%;
     max-width: 430px;
     min-height: 100vh;
+    min-height: 100dvh;
     background: linear-gradient(180deg, #e3eefb 0%, #edf4fc 55%, #e6f0fa 100%);
     position: relative;
-    padding-bottom: 76px;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
     box-shadow: 0 12px 35px rgba(4, 15, 32, 0.45);
     overflow-x: hidden;
   }
 
   .toast-aviso {
     position: fixed;
-    top: 14px;
+    top: calc(12px + env(safe-area-inset-top));
     left: 50%;
     transform: translateX(-50%);
-    width: calc(100% - 28px);
-    max-width: 400px;
+    width: calc(100% - 24px);
+    max-width: 406px;
     background: #0f2f54;
     color: #f0f7ff;
     padding: 12px 14px;
@@ -67,7 +76,8 @@
 
   .pantalla {
     display: none;
-    padding: 20px;
+    padding: 16px;
+    width: 100%;
   }
 
   .pantalla.activa {
@@ -80,13 +90,15 @@
       radial-gradient(circle at 50% 8%, rgba(56, 189, 248, 0.24), transparent 50%),
       linear-gradient(180deg, #cfe3fa 0%, #e4effc 52%, #d5e6fa 100%);
     min-height: 100vh;
+    min-height: 100dvh;
     text-align: center;
-    padding-top: 35px;
+    padding-top: 28px;
+    padding-bottom: 28px;
   }
 
   .logo-escudo {
-    width: 85px;
-    height: 85px;
+    width: 76px;
+    height: 76px;
     margin: 0 auto 10px;
     background: linear-gradient(145deg, #0f2f54, #1d5ca8);
     border: 2px solid rgba(255, 255, 255, 0.55);
@@ -94,13 +106,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 42px;
+    font-size: 38px;
     box-shadow: 0 8px 18px rgba(15, 47, 84, 0.32);
   }
 
   .titulo-logo {
     color: #0f2f54;
-    font-size: 26px;
+    font-size: clamp(22px, 6.5vw, 26px);
     font-weight: 800;
     margin: 5px 0;
   }
@@ -109,7 +121,7 @@
     color: #355375;
     font-size: 13px;
     font-weight: 700;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     letter-spacing: 0.3px;
   }
 
@@ -120,19 +132,21 @@
     border: 1.5px solid #b3c9e4;
     border-radius: 12px;
     padding: 4px 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     box-shadow: inset 0 1px 2px rgba(15, 47, 84, 0.05);
   }
 
   .input-grupo span {
     font-size: 18px;
     margin-right: 8px;
+    flex-shrink: 0;
   }
 
   .input-grupo input {
     border: none;
     outline: none;
     width: 100%;
+    min-width: 0;
     padding: 10px 4px;
     font-size: 15px;
     background: transparent;
@@ -149,10 +163,10 @@
 
   .btn {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: none;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
   }
@@ -175,23 +189,32 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 16px;
     background: linear-gradient(135deg, #10355e, #1b5699);
     color: #f4f9ff;
-    padding: 14px 16px;
+    padding: 14px 14px;
     border-radius: 18px;
     box-shadow: 0 6px 16px rgba(16, 53, 94, 0.24);
   }
 
+  .top-saludo > div {
+    min-width: 0;
+  }
+
   .top-saludo h2 {
-    font-size: 21px;
+    font-size: clamp(18px, 5vw, 21px);
     color: #ffffff;
+    word-break: break-word;
   }
 
   .top-saludo p {
     margin-top: 2px;
     color: #c7def8;
     font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .avatar {
@@ -212,29 +235,32 @@
 
   .grid-menu {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
   .card-menu {
     border: none;
     border-radius: 16px;
-    padding: 18px 12px;
+    padding: 15px 10px;
     color: #ffffff;
     text-align: center;
     cursor: pointer;
     font-weight: bold;
-    font-size: 15px;
+    font-size: clamp(13px, 3.8vw, 15px);
+    line-height: 1.25;
     box-shadow: 0 5px 14px rgba(15, 23, 42, 0.16);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 7px;
+    min-height: 102px;
   }
 
   .card-menu .icono {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .bg-rojo { background: linear-gradient(135deg, #ef4444, #b91c1c); }
@@ -249,13 +275,15 @@
     border: 1.5px solid #9ec2ec;
     border-radius: 14px;
     padding: 12px 14px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    text-align: left;
     cursor: pointer;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     box-shadow: 0 2px 8px rgba(16, 53, 94, 0.08);
   }
 
@@ -263,6 +291,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin-bottom: 10px;
   }
 
@@ -271,16 +300,17 @@
   }
 
   .seccion-header h3 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .link-ver {
     color: #1558a8;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     border: none;
     background: none;
+    white-space: nowrap;
   }
 
   .tarjeta-reporte {
@@ -297,20 +327,21 @@
 
   .tarjeta-fila {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
+    min-width: 0;
   }
 
   .miniatura {
-    width: 54px;
-    height: 54px;
+    width: 50px;
+    height: 50px;
     border-radius: 10px;
     object-fit: cover;
     background: #dce9f7;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 20px;
     flex-shrink: 0;
   }
 
@@ -323,6 +354,7 @@
     margin-bottom: 2px;
     font-size: 14px;
     color: #10355e;
+    word-break: break-word;
   }
 
   .info-rep p {
@@ -373,6 +405,7 @@
     color: #273c54;
     padding: 4px 0;
     border-bottom: 1px dashed #c8daf0;
+    word-break: break-word;
   }
 
   .comentario-item:last-of-type {
@@ -394,6 +427,7 @@
 
   .form-comentario input {
     flex: 1;
+    min-width: 0;
     border: 1px solid #b6cde8;
     border-radius: 8px;
     padding: 6px 9px;
@@ -412,14 +446,16 @@
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .badge {
-    padding: 4px 9px;
+    padding: 4px 8px;
     border-radius: 20px;
     font-size: 10px;
     font-weight: bold;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .est-Riesgo { background: #fee2e2; color: #b91c1c; }
@@ -428,8 +464,8 @@
 
   .tabs-alertas {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
     margin-bottom: 14px;
   }
 
@@ -438,11 +474,14 @@
     border: 1.5px solid #b6cde8;
     color: #355375;
     border-radius: 10px;
-    padding: 7px 3px;
+    padding: 7px 2px;
     font-size: 10px;
     font-weight: bold;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .tab-alerta.activo {
@@ -470,7 +509,7 @@
     width: 100%;
     max-width: 430px;
     border-radius: 20px 20px 0 0;
-    padding: 20px;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
     box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
   }
 
@@ -504,7 +543,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .btn-back {
@@ -519,10 +558,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .header-back h2 {
-    font-size: 19px;
+    font-size: 18px;
     color: #10355e;
   }
 
@@ -531,12 +571,12 @@
     font-size: 13px;
     font-weight: bold;
     color: #1d3958;
-    margin: 12px 0 6px;
+    margin: 11px 0 5px;
   }
 
   select, textarea {
     width: 100%;
-    padding: 11px;
+    padding: 10px 11px;
     border: 1.5px solid #b3c9e4;
     border-radius: 10px;
     font-size: 14px;
@@ -548,7 +588,7 @@
   .preview-box {
     position: relative;
     width: 100%;
-    height: 150px;
+    height: 140px;
     background: #dce9f7;
     border-radius: 12px;
     overflow: hidden;
@@ -556,7 +596,7 @@
     align-items: center;
     justify-content: center;
     border: 1.5px dashed #8eb2dc;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .preview-box img {
@@ -587,7 +627,8 @@
 
   .ubicacion-row input {
     flex: 1;
-    padding: 11px;
+    min-width: 0;
+    padding: 10px 11px;
     border: 1.5px solid #b3c9e4;
     border-radius: 10px;
     font-size: 14px;
@@ -600,9 +641,10 @@
     border: 1.5px solid #1a67c2;
     color: #154f96;
     border-radius: 10px;
-    padding: 0 14px;
+    padding: 0 12px;
     font-size: 18px;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .contador {
@@ -630,6 +672,7 @@
     font-size: 12px;
     color: #10355e;
     line-height: 1.35;
+    min-width: 0;
   }
 
   .barra-calle-actual .calle-texto strong {
@@ -647,6 +690,7 @@
     font-weight: bold;
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .gmaps-shell {
@@ -672,13 +716,14 @@
 
   .gmaps-search {
     flex: 1;
+    min-width: 0;
     background: #f8fbff;
     border-radius: 999px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-size: 13px;
     color: #355375;
     font-weight: 600;
@@ -688,6 +733,7 @@
     border: none;
     outline: none;
     width: 100%;
+    min-width: 0;
     font-size: 13px;
     color: #132942;
     background: transparent;
@@ -705,11 +751,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .mapa-contenedor {
     position: relative;
-    height: 320px;
+    height: 290px;
     width: 100%;
     background-color: #dfe9f5;
     background-image:
@@ -770,13 +817,15 @@
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     z-index: 500;
     display: none;
-    font-size: 13px;
+    font-size: 12px;
     border-left: 4px solid #1a67c2;
   }
 
   .leyenda-mapa {
     display: flex;
     justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 6px;
     background: #f8fbff;
     padding: 10px;
     border-radius: 12px;
@@ -796,7 +845,7 @@
     gap: 12px;
     margin-top: 15px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13px;
     box-shadow: 0 5px 14px rgba(55, 48, 163, 0.25);
   }
 
@@ -824,13 +873,15 @@
   .bottom-nav {
     position: fixed;
     bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
     max-width: 430px;
     background: linear-gradient(180deg, #f3f8fe 0%, #e4effc 100%);
     border-top: 1.5px solid #bdd3ec;
     display: none;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
     z-index: 10;
     box-shadow: 0 -4px 14px rgba(16, 53, 94, 0.1);
   }
@@ -843,14 +894,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     cursor: pointer;
-    padding: 4px;
+    padding: 4px 2px;
     position: relative;
+    min-width: 0;
   }
 
   .nav-item span {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .nav-item.activo {
@@ -867,6 +919,27 @@
     font-weight: bold;
     margin-left: 4px;
     display: none;
+  }
+
+  @media (max-width: 430px) {
+    body {
+      background: #10355e;
+    }
+
+    .app {
+      max-width: 100%;
+      box-shadow: none;
+    }
+
+    .bottom-nav {
+      max-width: 100%;
+      left: 0;
+      transform: none;
+    }
+
+    .mapa-contenedor {
+      height: 255px;
+    }
   }
 </style>
 </head>
