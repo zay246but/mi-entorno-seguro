@@ -19,20 +19,24 @@
   }
 
   body {
-    background: #dce6f2;
+    background:
+      radial-gradient(circle at top left, rgba(59, 130, 246, 0.28), transparent 45%),
+      radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.22), transparent 45%),
+      linear-gradient(160deg, #0b1f3a 0%, #153963 55%, #1e4d82 100%);
     color: #1e2d3d;
     display: flex;
     justify-content: center;
+    min-height: 100vh;
   }
 
   .app {
     width: 100%;
     max-width: 430px;
     min-height: 100vh;
-    background: #f4f7fb;
+    background: linear-gradient(180deg, #e3eefb 0%, #edf4fc 55%, #e6f0fa 100%);
     position: relative;
     padding-bottom: 76px;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 35px rgba(4, 15, 32, 0.45);
     overflow-x: hidden;
   }
 
@@ -43,11 +47,12 @@
     transform: translateX(-50%);
     width: calc(100% - 28px);
     max-width: 400px;
-    background: #133b66;
-    color: #ffffff;
+    background: #0f2f54;
+    color: #f0f7ff;
     padding: 12px 14px;
     border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(19, 59, 102, 0.35);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    box-shadow: 0 8px 20px rgba(10, 31, 61, 0.4);
     z-index: 40;
     display: none;
     font-size: 13px;
@@ -71,7 +76,9 @@
 
   /* 1. Inicio de sesión y registro */
   .login-bg {
-    background: linear-gradient(180deg, #e8f1fb 0%, #ffffff 65%);
+    background:
+      radial-gradient(circle at 50% 8%, rgba(56, 189, 248, 0.24), transparent 50%),
+      linear-gradient(180deg, #cfe3fa 0%, #e4effc 52%, #d5e6fa 100%);
     min-height: 100vh;
     text-align: center;
     padding-top: 35px;
@@ -81,37 +88,40 @@
     width: 85px;
     height: 85px;
     margin: 0 auto 10px;
-    background: #133b66;
+    background: linear-gradient(145deg, #0f2f54, #1d5ca8);
+    border: 2px solid rgba(255, 255, 255, 0.55);
     border-radius: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 42px;
-    box-shadow: 0 6px 15px rgba(19, 59, 102, 0.25);
+    box-shadow: 0 8px 18px rgba(15, 47, 84, 0.32);
   }
 
   .titulo-logo {
-    color: #133b66;
+    color: #0f2f54;
     font-size: 26px;
     font-weight: 800;
     margin: 5px 0;
   }
 
   .lema {
-    color: #4a607a;
+    color: #355375;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 22px;
+    letter-spacing: 0.3px;
   }
 
   .input-grupo {
     display: flex;
     align-items: center;
-    background: #ffffff;
-    border: 1.5px solid #cbd7e6;
+    background: #f5f9fe;
+    border: 1.5px solid #b3c9e4;
     border-radius: 12px;
     padding: 4px 12px;
     margin-bottom: 14px;
+    box-shadow: inset 0 1px 2px rgba(15, 47, 84, 0.05);
   }
 
   .input-grupo span {
@@ -126,6 +136,7 @@
     padding: 10px 4px;
     font-size: 15px;
     background: transparent;
+    color: #132942;
   }
 
   .mensaje-auth {
@@ -147,15 +158,15 @@
   }
 
   .btn-primario {
-    background: #1c64b5;
-    color: #ffffff;
-    box-shadow: 0 4px 10px rgba(28, 100, 181, 0.3);
+    background: linear-gradient(135deg, #1a67c2, #12488c);
+    color: #f8fbff;
+    box-shadow: 0 5px 14px rgba(18, 72, 140, 0.32);
   }
 
   .btn-borde {
-    background: #ffffff;
-    color: #1c64b5;
-    border: 1.5px solid #1c64b5;
+    background: #eef5fd;
+    color: #154f96;
+    border: 1.5px solid #1a67c2;
     margin-top: 8px;
   }
 
@@ -165,29 +176,35 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
+    background: linear-gradient(135deg, #10355e, #1b5699);
+    color: #f4f9ff;
+    padding: 14px 16px;
+    border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(16, 53, 94, 0.24);
   }
 
   .top-saludo h2 {
-    font-size: 22px;
-    color: #133b66;
+    font-size: 21px;
+    color: #ffffff;
   }
 
   .top-saludo p {
     margin-top: 2px;
-    color: #5b6e82;
-    font-size: 13px;
+    color: #c7def8;
+    font-size: 12px;
   }
 
   .avatar {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #2c7be5;
-    color: #ffffff;
+    background: #38bdf8;
+    color: #0b223d;
+    border: 2px solid #e0f2fe;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
+    font-weight: 800;
     font-size: 18px;
     cursor: pointer;
     flex-shrink: 0;
@@ -209,7 +226,7 @@
     cursor: pointer;
     font-weight: bold;
     font-size: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.16);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -220,16 +237,16 @@
     font-size: 30px;
   }
 
-  .bg-rojo { background: linear-gradient(135deg, #f05454, #d93838); }
-  .bg-azul { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-  .bg-verde { background: linear-gradient(135deg, #4ade80, #16a34a); }
+  .bg-rojo { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .bg-azul { background: linear-gradient(135deg, #2563eb, #1e40af); }
+  .bg-verde { background: linear-gradient(135deg, #10b981, #047857); }
   .bg-morado { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
 
   .btn-guia-inicio {
     width: 100%;
-    background: #e8f1fb;
-    color: #133b66;
-    border: 1.5px solid #b8d0ec;
+    background: linear-gradient(135deg, #d7e8fc, #e6f0fc);
+    color: #10355e;
+    border: 1.5px solid #9ec2ec;
     border-radius: 14px;
     padding: 12px 14px;
     font-size: 14px;
@@ -239,6 +256,7 @@
     justify-content: space-between;
     cursor: pointer;
     margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(16, 53, 94, 0.08);
   }
 
   .seccion-header {
@@ -249,7 +267,7 @@
   }
 
   .seccion-header h3, .seccion-header h2 {
-    color: #133b66;
+    color: #10355e;
   }
 
   .seccion-header h3 {
@@ -257,7 +275,7 @@
   }
 
   .link-ver {
-    color: #1c64b5;
+    color: #1558a8;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
@@ -266,15 +284,15 @@
   }
 
   .tarjeta-reporte {
-    background: #ffffff;
+    background: #f8fbff;
     border-radius: 14px;
     padding: 12px;
     margin-bottom: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    border: 1px solid #e3ebf3;
+    box-shadow: 0 3px 10px rgba(16, 53, 94, 0.08);
+    border: 1px solid #c9dcf2;
   }
 
   .tarjeta-fila {
@@ -288,7 +306,7 @@
     height: 54px;
     border-radius: 10px;
     object-fit: cover;
-    background: #e6eef7;
+    background: #dce9f7;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -304,12 +322,12 @@
   .info-rep h4 {
     margin-bottom: 2px;
     font-size: 14px;
-    color: #133b66;
+    color: #10355e;
   }
 
   .info-rep p {
     font-size: 12px;
-    color: #5b6e82;
+    color: #4d647e;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -317,7 +335,7 @@
 
   .tiempo {
     font-size: 11px;
-    color: #8395a7;
+    color: #6d849e;
     margin-top: 2px;
     display: block;
   }
@@ -327,14 +345,14 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    border-top: 1px solid #edf2f7;
+    border-top: 1px solid #dce8f5;
     padding-top: 8px;
   }
 
   .btn-actualizar-alerta {
-    background: #e8f1fb;
-    color: #133b66;
-    border: 1px solid #bfd4ee;
+    background: #dceafa;
+    color: #10355e;
+    border: 1px solid #a8c7eb;
     border-radius: 8px;
     padding: 5px 10px;
     font-size: 11px;
@@ -344,17 +362,17 @@
   }
 
   .bloque-comentarios {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #eef5fc;
+    border: 1px solid #cfe0f3;
     border-radius: 10px;
     padding: 8px 10px;
   }
 
   .comentario-item {
     font-size: 12px;
-    color: #334155;
+    color: #273c54;
     padding: 4px 0;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed #c8daf0;
   }
 
   .comentario-item:last-of-type {
@@ -363,7 +381,7 @@
 
   .comentario-meta {
     font-size: 10px;
-    color: #64748b;
+    color: #5d738c;
     display: block;
     margin-top: 1px;
   }
@@ -376,16 +394,17 @@
 
   .form-comentario input {
     flex: 1;
-    border: 1px solid #cbd7e6;
+    border: 1px solid #b6cde8;
     border-radius: 8px;
     padding: 6px 9px;
     font-size: 12px;
-    background: #ffffff;
+    background: #f9fcff;
     outline: none;
+    color: #132942;
   }
 
   .form-comentario button {
-    background: #1c64b5;
+    background: #1a67c2;
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -415,9 +434,9 @@
   }
 
   .tab-alerta {
-    background: #ffffff;
-    border: 1.5px solid #cbd7e6;
-    color: #4a607a;
+    background: #eef5fd;
+    border: 1.5px solid #b6cde8;
+    color: #355375;
     border-radius: 10px;
     padding: 7px 3px;
     font-size: 10px;
@@ -427,15 +446,15 @@
   }
 
   .tab-alerta.activo {
-    background: #133b66;
+    background: #10355e;
     color: #ffffff;
-    border-color: #133b66;
+    border-color: #10355e;
   }
 
   .modal-fondo {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(10, 25, 47, 0.62);
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -447,12 +466,12 @@
   }
 
   .modal-caja {
-    background: #ffffff;
+    background: #eef5fc;
     width: 100%;
     max-width: 430px;
     border-radius: 20px 20px 0 0;
     padding: 20px;
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
   }
 
   .opciones-estado {
@@ -463,20 +482,21 @@
   }
 
   .opcion-est {
-    border: 1.5px solid #cbd7e6;
-    background: #f8fafc;
+    border: 1.5px solid #b6cde8;
+    background: #f8fbff;
     border-radius: 10px;
     padding: 10px;
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     text-align: left;
+    color: #132942;
   }
 
   .opcion-est.seleccionada {
-    border-color: #1c64b5;
-    background: #e1ecf9;
-    color: #133b66;
+    border-color: #1a67c2;
+    background: #d5e7fc;
+    color: #10355e;
   }
 
   /* 3. Reportar peligro */
@@ -488,33 +508,40 @@
   }
 
   .btn-back {
-    background: none;
-    border: none;
-    font-size: 22px;
+    background: #dceafa;
+    border: 1px solid #b4cfe9;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
     cursor: pointer;
-    color: #133b66;
+    color: #10355e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .header-back h2 {
     font-size: 19px;
-    color: #133b66;
+    color: #10355e;
   }
 
   label {
     display: block;
     font-size: 13px;
     font-weight: bold;
-    color: #2c3e50;
+    color: #1d3958;
     margin: 12px 0 6px;
   }
 
   select, textarea {
     width: 100%;
     padding: 11px;
-    border: 1.5px solid #cbd7e6;
+    border: 1.5px solid #b3c9e4;
     border-radius: 10px;
     font-size: 14px;
-    background: #ffffff;
+    background: #f8fbff;
+    color: #132942;
     outline: none;
   }
 
@@ -522,13 +549,13 @@
     position: relative;
     width: 100%;
     height: 150px;
-    background: #e8eff7;
+    background: #dce9f7;
     border-radius: 12px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px dashed #adc0d6;
+    border: 1.5px dashed #8eb2dc;
     margin-top: 8px;
   }
 
@@ -543,7 +570,7 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(15, 23, 42, 0.72);
     color: #ffffff;
     border: none;
     border-radius: 50%;
@@ -561,15 +588,17 @@
   .ubicacion-row input {
     flex: 1;
     padding: 11px;
-    border: 1.5px solid #cbd7e6;
+    border: 1.5px solid #b3c9e4;
     border-radius: 10px;
     font-size: 14px;
+    background: #f8fbff;
+    color: #132942;
   }
 
   .btn-gps {
-    background: #e1ecf9;
-    border: 1.5px solid #1c64b5;
-    color: #1c64b5;
+    background: #d7e8fc;
+    border: 1.5px solid #1a67c2;
+    color: #154f96;
     border-radius: 10px;
     padding: 0 14px;
     font-size: 18px;
@@ -579,14 +608,14 @@
   .contador {
     text-align: right;
     font-size: 11px;
-    color: #6c7f93;
+    color: #5b738e;
     margin-top: 3px;
   }
 
   /* 4. Mapa estilo Google Maps con calle real */
   .barra-calle-actual {
-    background: #ffffff;
-    border: 1.5px solid #cbd7e6;
+    background: #f8fbff;
+    border: 1.5px solid #b6cde8;
     border-radius: 14px;
     padding: 10px 12px;
     margin-bottom: 10px;
@@ -594,12 +623,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 3px 10px rgba(16, 53, 94, 0.08);
   }
 
   .barra-calle-actual .calle-texto {
     font-size: 12px;
-    color: #133b66;
+    color: #10355e;
     line-height: 1.35;
   }
 
@@ -609,7 +638,7 @@
   }
 
   .btn-actualizar-gps {
-    background: #1a73e8;
+    background: #1a67c2;
     color: #ffffff;
     border: none;
     border-radius: 10px;
@@ -624,10 +653,10 @@
     position: relative;
     border-radius: 18px;
     overflow: hidden;
-    border: 2px solid #cbd7e6;
-    box-shadow: 0 6px 18px rgba(19, 59, 102, 0.12);
+    border: 2px solid #9ec2ec;
+    box-shadow: 0 8px 20px rgba(16, 53, 94, 0.16);
     margin-bottom: 12px;
-    background: #eef3f8;
+    background: #dfe9f5;
   }
 
   .gmaps-topbar {
@@ -643,15 +672,15 @@
 
   .gmaps-search {
     flex: 1;
-    background: #ffffff;
+    background: #f8fbff;
     border-radius: 999px;
     padding: 8px 14px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: #3c4043;
+    color: #355375;
     font-weight: 600;
   }
 
@@ -660,7 +689,7 @@
     outline: none;
     width: 100%;
     font-size: 13px;
-    color: #202124;
+    color: #132942;
     background: transparent;
   }
 
@@ -668,9 +697,9 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #ffffff;
+    background: #f8fbff;
     border: none;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
     font-size: 17px;
     cursor: pointer;
     display: flex;
@@ -682,10 +711,10 @@
     position: relative;
     height: 320px;
     width: 100%;
-    background-color: #eef3f8;
+    background-color: #dfe9f5;
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      linear-gradient(to right, rgba(100, 136, 178, 0.25) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100, 136, 178, 0.25) 1px, transparent 1px);
     background-size: 40px 40px;
     overflow: hidden;
   }
@@ -735,30 +764,30 @@
     bottom: 10px;
     left: 10px;
     right: 10px;
-    background: #ffffff;
+    background: #f8fbff;
     padding: 10px 14px;
     border-radius: 14px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     z-index: 500;
     display: none;
     font-size: 13px;
-    border-left: 4px solid #1a73e8;
+    border-left: 4px solid #1a67c2;
   }
 
   .leyenda-mapa {
     display: flex;
     justify-content: space-around;
-    background: #ffffff;
+    background: #f8fbff;
     padding: 10px;
     border-radius: 12px;
     font-size: 11px;
     font-weight: 600;
-    border: 1px solid #e3ebf3;
+    border: 1px solid #c9dcf2;
     margin-bottom: 14px;
   }
 
   .banner-prevencion {
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    background: linear-gradient(135deg, #4f46e5, #3730a3);
     color: #ffffff;
     padding: 14px;
     border-radius: 14px;
@@ -768,25 +797,26 @@
     margin-top: 15px;
     font-weight: bold;
     font-size: 14px;
+    box-shadow: 0 5px 14px rgba(55, 48, 163, 0.25);
   }
 
   .paso-guia {
-    background: #ffffff;
-    border: 1px solid #e3ebf3;
+    background: #f8fbff;
+    border: 1px solid #c9dcf2;
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 3px 10px rgba(16, 53, 94, 0.06);
   }
 
   .paso-guia h4 {
-    color: #133b66;
+    color: #10355e;
     margin-bottom: 4px;
     font-size: 15px;
   }
 
   .paso-guia p {
-    color: #4a607a;
+    color: #425b77;
     font-size: 13px;
     line-height: 1.45;
   }
@@ -796,18 +826,19 @@
     bottom: 0;
     width: 100%;
     max-width: 430px;
-    background: #ffffff;
-    border-top: 1px solid #dce5ef;
+    background: linear-gradient(180deg, #f3f8fe 0%, #e4effc 100%);
+    border-top: 1.5px solid #bdd3ec;
     display: none;
     grid-template-columns: repeat(4, 1fr);
     padding: 6px 0;
     z-index: 10;
+    box-shadow: 0 -4px 14px rgba(16, 53, 94, 0.1);
   }
 
   .nav-item {
     background: none;
     border: none;
-    color: #64748b;
+    color: #4d6785;
     font-size: 11px;
     display: flex;
     flex-direction: column;
@@ -823,7 +854,7 @@
   }
 
   .nav-item.activo {
-    color: #1c64b5;
+    color: #12488c;
     font-weight: bold;
   }
 
@@ -860,7 +891,7 @@
       <div id="campoNombre" style="display:none;">
         <div class="input-grupo">
           <span>👤</span>
-          <input type="text" id="regNombre" placeholder="Tu nombre completo">
+          <input type="text" id="regNombre" placeholder="Nombre de usuario (solo letras)">
         </div>
       </div>
 
@@ -871,7 +902,7 @@
 
       <div class="input-grupo">
         <span>🔒</span>
-        <input type="password" id="authPass" placeholder="Contraseña (mín. 6 caracteres)">
+        <input type="password" id="authPass" placeholder="Contraseña (letras y números, mín. 6)">
         <span id="btnTogglePass" style="cursor:pointer; margin:0;">👁️</span>
       </div>
 
@@ -880,7 +911,7 @@
       <button type="submit" class="btn btn-primario" id="btnAccionAuth">Iniciar sesión</button>
     </form>
 
-    <p style="font-size:13px; color:#5b6e82; margin:16px 0 6px;" id="textoToggleCuenta">¿No tienes cuenta?</p>
+    <p style="font-size:13px; color:#425b77; margin:16px 0 6px;" id="textoToggleCuenta">¿No tienes cuenta?</p>
     <button type="button" class="btn btn-borde" id="btnToggleRegistro">Registrarse</button>
   </section>
 
@@ -948,7 +979,7 @@
 
       <label>Evidencia fotográfica:</label>
       <figure class="preview-box" id="previewBox">
-        <figcaption id="textoPlaceholderFoto" style="color:#5b6e82; font-size:13px;">📷 Vista previa de la foto</figcaption>
+        <figcaption id="textoPlaceholderFoto" style="color:#425b77; font-size:13px;">📷 Vista previa de la foto</figcaption>
         <img id="imgPreview" alt="Vista previa del reporte">
         <button type="button" class="btn-quitar-foto" id="btnQuitarFoto">✕</button>
       </figure>
@@ -962,7 +993,7 @@
         <input type="text" id="inputUbicacion" placeholder="Toca 🎯 para obtener tu calle exacta por GPS" required>
         <button type="button" class="btn-gps" id="btnGps" title="Usar GPS actual y calle">🎯</button>
       </div>
-      <small id="msgGps" style="color:#1c64b5; font-size:12px;"></small>
+      <small id="msgGps" style="color:#154f96; font-size:12px;"></small>
 
       <label for="inputDesc">Descripción:</label>
       <textarea id="inputDesc" rows="3" maxlength="200" placeholder="Luminaria dañada en la esquina..." required></textarea>
@@ -1058,7 +1089,7 @@
 
     <article class="paso-guia">
       <h4>1. Regístrate o inicia sesión</h4>
-      <p>Crea tu cuenta con tu nombre, correo y contraseña para entrar, reportar y comentar.</p>
+      <p>Crea tu cuenta con tu nombre de usuario (solo letras), correo y una contraseña con letras y números para entrar, reportar y comentar.</p>
     </article>
 
     <article class="paso-guia">
@@ -1117,12 +1148,12 @@
   <!-- PERFIL -->
   <section id="perfil" class="pantalla">
     <header>
-      <h2 style="color:#133b66; margin-bottom:14px;">Mi Perfil</h2>
+      <h2 style="color:#10355e; margin-bottom:14px;">Mi Perfil</h2>
     </header>
     <article class="tarjeta-reporte" style="text-align:center; padding:20px; align-items:center;">
       <div class="avatar" style="width:64px; height:64px; font-size:26px;" id="perfilAvatar">U</div>
-      <h3 style="margin:6px 0 2px;" id="perfilNombre">Usuario</h3>
-      <p style="margin:0; color:#5b6e82; font-size:13px;" id="perfilCorreo">correo@ejemplo.com</p>
+      <h3 style="margin:6px 0 2px; color:#10355e;" id="perfilNombre">Usuario</h3>
+      <p style="margin:0; color:#4d647e; font-size:13px;" id="perfilCorreo">correo@ejemplo.com</p>
       <p style="margin:6px 0 0; font-size:13px; color:#15803d; font-weight:bold;" id="contadorAportes">0 reportes en la comunidad</p>
     </article>
     <button type="button" class="btn btn-borde" data-ir="guia">📘 Ver guía de uso</button>
@@ -1136,7 +1167,7 @@
         <h3 id="modalTituloAlerta">Etiqueta del reporte</h3>
         <button type="button" class="btn-back" id="btnCerrarModal">✕</button>
       </div>
-      <p id="modalSubtituloAlerta" style="font-size:12px; color:#5b6e82; margin-bottom:8px;"></p>
+      <p id="modalSubtituloAlerta" style="font-size:12px; color:#4d647e; margin-bottom:8px;"></p>
 
       <label>Etiqueta actual / asignar etiqueta:</label>
       <div class="opciones-estado" id="grupoOpcionesEstado">
@@ -1189,7 +1220,7 @@
   var calleActualTexto = "Ubicación pendiente de GPS";
 
   var cuentas = JSON.parse(localStorage.getItem("entornoSeguro_cuentas")) || [
-    { nombre: "Ana", correo: CORREO_ADMIN, pass: "123456" }
+    { nombre: "Ana", correo: CORREO_ADMIN, pass: "Ana2026" }
   ];
 
   var avisosAdmin = JSON.parse(localStorage.getItem("entornoSeguro_avisosAdmin")) || [];
@@ -1240,6 +1271,7 @@
   ];
 
   function iniciar() {
+    document.getElementById("regNombre").addEventListener("input", filtrarSoloLetrasUsuario, false);
     document.getElementById("btnTogglePass").addEventListener("click", togglePass, false);
     document.getElementById("btnToggleRegistro").addEventListener("click", alternarRegistro, false);
     document.getElementById("formAuth").addEventListener("submit", procesarAuth, false);
@@ -1328,6 +1360,34 @@
     } else {
       irA("login");
     }
+  }
+
+  function filtrarSoloLetrasUsuario() {
+    var input = document.getElementById("regNombre");
+    var limpio = input.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, "");
+    if (input.value !== limpio) {
+      input.value = limpio;
+      mostrarMensajeAuth("El nombre de usuario solo permite letras (sin números ni signos).");
+    }
+  }
+
+  function esUsuarioSoloLetras(valor) {
+    return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]+$/.test(valor);
+  }
+
+  function validarContrasenaSegura(pass) {
+    if (!pass || pass.length < 6) {
+      return "La contraseña debe tener al menos 6 caracteres.";
+    }
+    var minus = pass.toLowerCase();
+    var bloqueadas = ["123456", "1234567", "12345678", "123456789", "000000", "111111", "abcdef", "qwerty"];
+    if (bloqueadas.indexOf(minus) !== -1) {
+      return "No uses 123456 ni contraseñas obvias; combina letras y números.";
+    }
+    if (!/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(pass) || !/\d/.test(pass)) {
+      return "La contraseña debe incluir letras y números.";
+    }
+    return "";
   }
 
   function detectarEtiquetaDesdeComentario(texto, estadoActual) {
@@ -1562,7 +1622,6 @@
       navigator.geolocation.clearWatch(watchGpsId);
     }
 
-    // Lectura rápida inicial
     navigator.geolocation.getCurrentPosition(
       function(pos) {
         actualizarInterfazConPosicion(pos, false, null, null, true);
@@ -1573,7 +1632,6 @@
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 10000 }
     );
 
-    // Rastreo continuo en tiempo real al moverse
     watchGpsId = navigator.geolocation.watchPosition(
       function(pos) {
         actualizarInterfazConPosicion(pos, false, null, null, false);
@@ -1742,14 +1800,20 @@
       mostrarMensajeAuth("Ingresa un correo electrónico válido.");
       return;
     }
-    if (!pass || pass.length < 6) {
-      mostrarMensajeAuth("La contraseña debe tener al menos 6 caracteres.");
+
+    var errorPass = validarContrasenaSegura(pass);
+    if (errorPass) {
+      mostrarMensajeAuth(errorPass);
       return;
     }
 
     if (modoRegistro) {
       if (nombre.length < 2) {
-        mostrarMensajeAuth("Escribe tu nombre para registrarte.");
+        mostrarMensajeAuth("Escribe tu nombre de usuario (solo letras).");
+        return;
+      }
+      if (!esUsuarioSoloLetras(nombre)) {
+        mostrarMensajeAuth("El nombre de usuario solo permite letras; no números ni signos.");
         return;
       }
 
@@ -2060,7 +2124,7 @@
               '<span class="comentario-meta">' + limpiarTexto(c.hora) + "</span>" +
             "</div>";
           }).join("")
-        : '<div class="comentario-item" style="color:#64748b;">Aún no hay comentarios. Escribe si ya se resolvió o sigue igual.</div>';
+        : '<div class="comentario-item" style="color:#5d738c;">Aún no hay comentarios. Escribe si ya se resolvió o sigue igual.</div>';
 
       comentariosHTML = '<div class="bloque-comentarios">' +
         itemsHtml +
@@ -2088,7 +2152,7 @@
       "</div>" +
       comentariosHTML +
       '<div class="acciones-tarjeta">' +
-        '<small style="color:#64748b; font-size:11px;">' + comentarios.length + " comentario(s)</small>" +
+        '<small style="color:#5d738c; font-size:11px;">' + comentarios.length + " comentario(s)</small>" +
         '<button type="button" class="btn-actualizar-alerta" data-actualizar-id="' + r.id + '">Ajustar etiqueta</button>' +
       "</div>" +
     "</article>";
@@ -2180,7 +2244,7 @@
 
     listaAlertas.innerHTML = alertasFiltradas.length > 0
       ? alertasFiltradas.map(function(r) { return crearTarjetaHTML(r, true); }).join("")
-      : '<p style="text-align:center; color:#64748b; font-size:13px; padding:18px 0;">No hay reportes en esta etiqueta.</p>';
+      : '<p style="text-align:center; color:#5d738c; font-size:13px; padding:18px 0;">No hay reportes en esta etiqueta.</p>';
 
     document.getElementById("contadorAportes").textContent = reportes.length + " reportes en la comunidad";
 
